@@ -33,6 +33,17 @@
                 <Separator/>
                 <MenuItem Header="_Выход" InputGestureText="Alt+F4"/>
             </MenuItem>
+            <MenuItem Header="_Режим">
+                <MenuItem Header="_Одна панель"/>
+                <MenuItem Header="_Две панели"/>
+            </MenuItem>
+            <MenuItem Header="_Вид">
+                <MenuItem Header="_Фон"/>
+            </MenuItem>
+            <MenuItem Header="_Справка">
+                <MenuItem Header="_Об авторе"/>
+                <MenuItem Header="_О программе"/>
+            </MenuItem>
         </Menu>
         
         
