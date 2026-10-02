@@ -1,0 +1,40 @@
+﻿<Window x:Class="FileManager.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FileManager"
+        mc:Ignorable="d"
+        Title="FileManager" Height="600" Width="1100">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Меню -->
+            <RowDefinition Height="Auto"/>
+            <!-- Инструменты -->
+            <RowDefinition Height="50"/>
+            <!-- Путь файла -->
+            <RowDefinition Height="450"/>
+            <!-- Текущий файл -->
+            <RowDefinition Height="Auto"/>
+            <!-- Сочетания клавиш -->
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="550"/>
+            <!-- Панель 1 -->
+            <ColumnDefinition Width="550"/>
+            <!-- Панель 2 -->
+        </Grid.ColumnDefinitions>
+
+        <Menu Grid.Row="0" Grid.ColumnSpan="2">
+            <MenuItem Header="_Файл">
+                <MenuItem Header="_Очистить"/>
+                <Separator/>
+                <MenuItem Header="_Выход" InputGestureText="Alt+F4"/>
+            </MenuItem>
+        </Menu>
+        
+        
+    </Grid>
+</Window>
