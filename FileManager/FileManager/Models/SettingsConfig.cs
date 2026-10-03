@@ -9,11 +9,11 @@ namespace FileManager.Models
 {
     public class SettingsConfig
     {
-        public string FilePath1 { get; set; } = @"C:\";
-        public string FilePath2 { get; set; } = @"C:\";
+        public string LeftFilePath { get; set; } = @"C:\";
+        public string RightFilePath { get; set; } = @"C:\";
 
         public bool IsDualPanelMode { get; set; } = true;
 
-        public string BackGroundColor { get; set; } = "#FFFFFF";
+        public string BackGroundColorHex { get; set; } = "#FFFFFF";
     }
 }

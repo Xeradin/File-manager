@@ -1,0 +1,84 @@
+﻿<UserControl x:Class="FileManager.Views.FilePanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="550">
+
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <!-- Панель навигации -->
+            <RowDefinition Height="Auto"/>
+            <!-- Таблица файлов -->
+            <RowDefinition Height="*"/>
+            <!-- Строка состояния -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель навигации -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,5">
+            <Button Content="↑" 
+                    Command="{Binding GoUpCommand}" 
+                    Margin="0,0,5,0" 
+                    Padding="5,2" 
+                    ToolTip="На уровень вверх"/>
+            <Button Content="↻" 
+                    Command="{Binding RefreshCommand}" 
+                    DockPanel.Dock="Right"
+                    Margin="5,0,0,0" 
+                    Padding="5,2"
+                    ToolTip="Обновить"/>
+            <TextBox Text="{Binding CurrentPath, UpdateSourceTrigger=PropertyChanged}" 
+                     VerticalContentAlignment="Center" 
+                     Padding="3"/>
+        </DockPanel>
+
+        <!-- Таблица файлов и папок -->
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Items}"
+                  SelectedItem="{Binding SelectedItem}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  GridLinesVisibility="None"
+                  HeadersVisibility="Column"
+                  Background="White">
+
+            <!-- Обработка двойного клика для входа в папку -->
+            <DataGrid.InputBindings>
+                <MouseBinding MouseAction="LeftDoubleClick" 
+                              Command="{Binding OpenItemCommand}" />
+            </DataGrid.InputBindings>
+
+            <DataGrid.Columns>
+                <!-- Имя файла/папки -->
+                <DataGridTextColumn Header="Имя" 
+                                    Binding="{Binding Name}" 
+                                    Width="*" />
+
+                <!-- Дата изменения -->
+                <DataGridTextColumn Header="Дата изменения" 
+                    Binding="{Binding LastModified, StringFormat={}{0:dd.MM.yyyy HH:mm}}" 
+                    Width="130" />
+                
+                <!-- Расширение -->
+                <DataGridTextColumn Header="Тип" 
+                                    Binding="{Binding FileExtension}" 
+                                    Width="60" />
+
+                <!-- Размер -->
+                <DataGridTextColumn Header="Размер" 
+                                    Binding="{Binding SizeDisplay}" 
+                                    Width="90" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Нижняя инфо-строка -->
+        <StatusBar Grid.Row="2" Margin="0,5,0,0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusText, FallbackValue='Элементов: 0'}" />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</UserControl>

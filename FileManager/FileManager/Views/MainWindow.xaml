@@ -4,17 +4,16 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FileManager"
+        xmlns:views="clr-namespace:FileManager.Views"
         mc:Ignorable="d"
-        Title="FileManager" Height="600" Width="1100">
+        Title="FileManager" Height="600" Width="1115">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <!-- Меню -->
             <RowDefinition Height="Auto"/>
             <!-- Инструменты -->
-            <RowDefinition Height="50"/>
-            <!-- Путь файла -->
-            <RowDefinition Height="450"/>
+            <RowDefinition Height="500"/>
             <!-- Текущий файл -->
             <RowDefinition Height="Auto"/>
             <!-- Сочетания клавиш -->
@@ -45,7 +44,13 @@
                 <MenuItem Header="_О программе"/>
             </MenuItem>
         </Menu>
-        
-        
+
+        <views:FilePanelView Grid.Row="2" Grid.Column="0" x:Name="LeftPanel">
+        </views:FilePanelView>
+
+        <views:FilePanelView Grid.Row="2" Grid.Column="1" x:Name="RightPanel">
+        </views:FilePanelView>
+
+
     </Grid>
 </Window>
