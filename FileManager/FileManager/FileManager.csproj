@@ -101,6 +101,8 @@
     <Compile Include="Models\JsonSerializationManager.cs" />
     <Compile Include="Models\SettingsConfig.cs" />
     <Compile Include="Models\SettingsManager.cs" />
+    <Compile Include="ViewModels\FileItemViewModel.cs" />
+    <Compile Include="ViewModels\FilePanelViewModel.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
     <Compile Include="ViewModels\ViewModelBase.cs" />

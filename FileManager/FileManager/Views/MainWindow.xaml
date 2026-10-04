@@ -45,10 +45,10 @@
             </MenuItem>
         </Menu>
 
-        <views:FilePanelView Grid.Row="2" Grid.Column="0" x:Name="LeftPanel">
+        <views:FilePanelView Grid.Row="2" Grid.Column="0" x:Name="LeftPanel" DataContext="{Binding LeftPanel}">
         </views:FilePanelView>
 
-        <views:FilePanelView Grid.Row="2" Grid.Column="1" x:Name="RightPanel">
+        <views:FilePanelView Grid.Row="2" Grid.Column="1" x:Name="RightPanel" DataContext="{Binding RightPanel}">
         </views:FilePanelView>
 
 

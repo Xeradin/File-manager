@@ -46,6 +46,9 @@ namespace FileManager.ViewModels
 
         public bool IsRightPanelVisible => IsDualPanelMode;
 
+        public FilePanelViewModel LeftPanel { get; } = new FilePanelViewModel();
+        public FilePanelViewModel RightPanel { get; } = new FilePanelViewModel();
+
         public ICommand ChangeBackColor { get; }
 
         public ICommand TogglePanelModeCommand { get; }
