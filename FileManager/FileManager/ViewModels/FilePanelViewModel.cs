@@ -14,7 +14,14 @@ namespace FileManager.ViewModels
 {
     public class FilePanelViewModel : ViewModelBase
     {
+
         private string _filePath = @"C:\";
+        private string _currentValidPath = @"C:\"; // Последний заведомо рабочий путь
+
+        public string CurrentValidPath 
+        {
+            get => _currentValidPath;
+        }
 
         public string FilePath
         {
@@ -25,7 +32,6 @@ namespace FileManager.ViewModels
                 {
                     _filePath = value;
                     OnPropertyChanged();
-                    LoadDirectory(_filePath);
                 }
             }
         }
@@ -60,14 +66,43 @@ namespace FileManager.ViewModels
 
         public ICommand RefreshCommand { get; }
 
+        public ICommand ApplyPathCommand { get; }
+
         public FilePanelViewModel()
         {
             OpenItemCommand = new RelayCommand(OpenItem);
             GoUpCommand = new RelayCommand(GoUp);
             RefreshCommand = new RelayCommand(Refresh);
+            ApplyPathCommand = new RelayCommand(ApplyPath);
 
             // Инициализация стартовой директории
             LoadDirectory(_filePath);
+        }
+
+        public void Initialize(string path)
+        {
+            _currentValidPath = Directory.Exists(path) ? path : @"C:\";
+            FilePath = _currentValidPath;
+            LoadDirectory(_currentValidPath);
+        }
+
+        private void ApplyPath()
+        {
+            if (!ValidationService.IsValidPathFormat(FilePath))
+            {
+                StatusText = "Ошибка: некорректный формат пути";
+                return;
+            }
+
+            if (Directory.Exists(FilePath))
+            {
+                _currentValidPath = FilePath;
+                LoadDirectory(FilePath);
+            }
+            else
+            {
+                StatusText = $"Ошибка: папка '{FilePath}' не существует";
+            }
         }
 
         public void LoadDirectory(string path)
@@ -135,7 +170,9 @@ namespace FileManager.ViewModels
         {
             if (SelectedItem != null && SelectedItem.IsDirectory)
             {
-                FilePath = SelectedItem.FullPath;
+                _currentValidPath = SelectedItem.FullPath;
+                FilePath = _currentValidPath;
+                LoadDirectory(_filePath);
             }
         }
 
@@ -147,20 +184,29 @@ namespace FileManager.ViewModels
                 var parent = Directory.GetParent(_filePath);
                 if (parent != null)
                 {
-                    FilePath = parent.FullName;
+                    _currentValidPath = parent.FullName;
+                    FilePath = _currentValidPath;
+                    LoadDirectory(FilePath);
                 }
             }
             catch (Exception ex)
             {
+                StatusText = $"Ошибка навигации: {ex.Message}";
                 System.Diagnostics.Debug.WriteLine($"{ex.Message}");
             }
         }
 
         private void Refresh()
         {
-            if (!string.IsNullOrEmpty(FilePath))
+            if (ValidationService.IsValidPathFormat(FilePath) && Directory.Exists(FilePath))
             {
+                _currentValidPath = FilePath;
                 LoadDirectory(FilePath);
+            }
+            else
+            {
+                FilePath = _currentValidPath;
+                LoadDirectory(_currentValidPath);
             }
         }
 
@@ -177,6 +223,5 @@ namespace FileManager.ViewModels
             }
             return $"{len:0.##} {sizes[order]}";
         }
-
     }
 }
