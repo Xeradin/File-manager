@@ -35,3 +35,5 @@ D:\Учеба\Конструирование ПО\2 сем\Курсовой пр
 D:\Учеба\Конструирование ПО\2 сем\Курсовой проект\FileManager\FileManager\obj\Debug\Views\FilePanelView.g.cs
 D:\Учеба\Конструирование ПО\2 сем\Курсовой проект\FileManager\FileManager\obj\Debug\GeneratedInternalTypeHelper.g.cs
 D:\Учеба\Конструирование ПО\2 сем\Курсовой проект\FileManager\FileManager\obj\Debug\FileMana.0F99248D.Up2Date
+D:\Учеба\Конструирование ПО\2 сем\Курсовой проект\FileManager\FileManager\obj\Debug\Views\ColorSelection.g.cs
+D:\Учеба\Конструирование ПО\2 сем\Курсовой проект\FileManager\FileManager\obj\Debug\Views\ColorSelection.baml
