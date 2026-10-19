@@ -66,23 +66,23 @@ namespace FileManager.ViewModels
         {
             SettingsConfig config = _settingsManager.LoadSettings();
 
-            //LeftPanel.CurrentPath = config.LeftFilePath;
-            //RightPanel.CurrentPath = config.RightFilePath;
-            //IsDualPanelMode = config.IsDualPanelMode;
-            //BackGroundColor = config.BackGroundColorHex;
+            LeftPanel.FilePath = config.LeftFilePath;
+            RightPanel.FilePath = config.RightFilePath;
+            IsDualPanelMode = config.IsDualPanelMode;
+            BackGroundColor = config.BackGroundColorHex;
         }
 
         public void SaveSettings()
         {
-            //SettingsConfig config = new SettingsConfig
-            //{
-            //    LeftFilePath = LeftPanel.CurrentPath,
-            //    RightFilePath = RightPanel.CurrentPath,
-            //    IsDualPanelMode = IsDualPanelMode,
-            //    BackGroundColorHex = BackGroundColor
-            //};
+            SettingsConfig config = new SettingsConfig
+            {
+                LeftFilePath = LeftPanel.FilePath,
+                RightFilePath = RightPanel.FilePath,
+                IsDualPanelMode = IsDualPanelMode,
+                BackGroundColorHex = BackGroundColor
+            };
 
-            //_settingsManager.SaveSettings(config);
+            _settingsManager.SaveSettings(config);
         }
     }
 }

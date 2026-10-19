@@ -30,8 +30,31 @@ namespace FileManager.Views
 
             DataContext = _viewModel;
 
+            // Загружаем настройки при запуске
+            Loaded += (s, e) => _viewModel.LoadSettings();
+
             // Сохраняем настройки перед закрытием приложения
             Closing += (s, e) => _viewModel.SaveSettings();
+        }
+
+        private void ColorSelectionMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            // 1. Создаем экземпляры ViewModel и самого Окна
+            var colorViewModel = new ColorSelectionViewModel();
+            var colorSelectionWindow = new ColorSelection
+            {
+                Owner = this,
+                DataContext = colorViewModel
+            };
+
+            if (colorSelectionWindow.ShowDialog() == true)
+            {
+                // 3. Если пользователь нажал "Сохранить", обновляем цвет в MainViewModel
+                if (DataContext is MainViewModel mainVm)
+                {
+                    mainVm.BackGroundColor = colorViewModel.SelectedColorHex;
+                }
+            }
         }
     }
 }

@@ -96,7 +96,7 @@ namespace FileManager.ViewModels
                         FullPath = dir.FullName,
                         IsDirectory = true,
                         LastModified = dir.LastWriteTime,
-                        SizeDisplay = "<DIR>"
+                        SizeDisplay = "DIR"
                     });
                     dirCount++;
                 }

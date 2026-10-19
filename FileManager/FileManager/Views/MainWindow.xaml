@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:FileManager"
         xmlns:views="clr-namespace:FileManager.Views"
         mc:Ignorable="d"
-        Title="FileManager" Height="600" Width="1115">
+        Title="FileManager" Height="600" Width="1115"
+        Background="{Binding BackGroundColor}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -37,7 +38,7 @@
                 <MenuItem Header="_Две панели"/>
             </MenuItem>
             <MenuItem Header="_Вид">
-                <MenuItem Header="_Фон"/>
+                <MenuItem Header="_Фон" Click="ColorSelectionMenuItem_Click"/>
             </MenuItem>
             <MenuItem Header="_Справка">
                 <MenuItem Header="_Об авторе"/>
