@@ -105,6 +105,7 @@
     <Compile Include="Models\JsonSerializationManager.cs" />
     <Compile Include="Models\SettingsConfig.cs" />
     <Compile Include="Models\SettingsManager.cs" />
+    <Compile Include="Models\ValidationService.cs" />
     <Compile Include="ViewModels\ColorSelectionViewModel.cs" />
     <Compile Include="ViewModels\FileItemViewModel.cs" />
     <Compile Include="ViewModels\FilePanelViewModel.cs" />

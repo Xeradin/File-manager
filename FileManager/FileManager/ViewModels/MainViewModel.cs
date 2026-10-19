@@ -1,12 +1,13 @@
-﻿using System;
+﻿using FileManager.Models;
+using FileManager.Properties;
+using FileManager.Views;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using FileManager.Views;
-using FileManager.Models;
 using System.Windows.Input;
-using System.ComponentModel;
 
 namespace FileManager.ViewModels
 {
@@ -66,8 +67,10 @@ namespace FileManager.ViewModels
         {
             SettingsConfig config = _settingsManager.LoadSettings();
 
-            LeftPanel.FilePath = config.LeftFilePath;
-            RightPanel.FilePath = config.RightFilePath;
+            LeftPanel.Initialize(config.LeftFilePath);
+
+            RightPanel.Initialize(config.RightFilePath);
+
             IsDualPanelMode = config.IsDualPanelMode;
             BackGroundColor = config.BackGroundColorHex;
         }
@@ -76,8 +79,8 @@ namespace FileManager.ViewModels
         {
             SettingsConfig config = new SettingsConfig
             {
-                LeftFilePath = LeftPanel.FilePath,
-                RightFilePath = RightPanel.FilePath,
+                LeftFilePath = LeftPanel.CurrentValidPath,
+                RightFilePath = RightPanel.CurrentValidPath,
                 IsDualPanelMode = IsDualPanelMode,
                 BackGroundColorHex = BackGroundColor
             };

@@ -30,8 +30,12 @@
                     Padding="5,2"
                     ToolTip="Обновить"/>
             <TextBox Text="{Binding FilePath, UpdateSourceTrigger=PropertyChanged}" 
-                     VerticalContentAlignment="Center" 
-                     Padding="3"/>
+                VerticalContentAlignment="Center" 
+                Padding="3">
+                <TextBox.InputBindings>
+                    <KeyBinding Key="Enter" Command="{Binding ApplyPathCommand}" />
+                </TextBox.InputBindings>
+            </TextBox>
         </DockPanel>
 
         <!-- Таблица файлов и папок -->
