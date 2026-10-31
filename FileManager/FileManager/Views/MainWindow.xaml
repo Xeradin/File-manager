@@ -7,7 +7,7 @@
         xmlns:views="clr-namespace:FileManager.Views"
         mc:Ignorable="d"
         Title="FileManager" Height="600" Width="1115"
-        Background="{Binding BackGroundColor}">
+        Background="{Binding BackGroundBrush}">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>

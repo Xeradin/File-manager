@@ -55,14 +55,10 @@ namespace FileManager.ViewModels
             }
         }
 
-        // Цвет в HEX-формате для сохранения в SettingsConfig
-        public string SelectedColorHex => $"#{Red:X2}{Green:X2}{Blue:X2}";
-
         public SolidColorBrush BackColor => new SolidColorBrush(Color.FromRgb(Red, Green, Blue));
 
         private void UpdateColor()
         {
-            OnPropertyChanged(nameof(SelectedColorHex));
             OnPropertyChanged(nameof(BackColor));
         }
 
