@@ -22,7 +22,8 @@
             Maximum="255" 
             Value="{Binding Red, UpdateSourceTrigger=PropertyChanged}"
             TickFrequency="1"
-            IsSnapToTickEnabled="True"/>
+            IsSnapToTickEnabled="True"
+            Width="350"/>
 
         <Label Grid.Row="1" Content="{Binding Green}" ContentStringFormat="Green: {0:F0}" HorizontalAlignment="Center" Margin="0,7,0,0" />
         <Slider 
@@ -31,7 +32,8 @@
             Maximum="255" 
             Value="{Binding Green, UpdateSourceTrigger=PropertyChanged}"
             TickFrequency="1"
-            IsSnapToTickEnabled="True"/>
+            IsSnapToTickEnabled="True" 
+            Width="350"/>
 
         <Label Grid.Row="2" Content="{Binding Blue}" ContentStringFormat="Blue: {0:F0}" HorizontalAlignment="Center" Margin="0,7,0,0" />
         <Slider 
@@ -40,7 +42,8 @@
             Maximum="255" 
             Value="{Binding Blue, UpdateSourceTrigger=PropertyChanged}"
             TickFrequency="1"
-            IsSnapToTickEnabled="True"/>
+            IsSnapToTickEnabled="True"
+            Width="350"/>
 
         <TextBox
             Grid.Row="3" 

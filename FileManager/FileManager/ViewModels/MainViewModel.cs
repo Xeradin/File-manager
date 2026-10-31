@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace FileManager.ViewModels
 {
@@ -15,19 +16,68 @@ namespace FileManager.ViewModels
     {
         private readonly SettingsManager _settingsManager = new SettingsManager();
 
-        private string _backGroundColor = "#FFFFFF";
+        private byte _red = 255;
 
-        public string BackGroundColor
+        public byte Red
         {
-            get => _backGroundColor;
+            get => _red;
             set 
             {
-                if (_backGroundColor != value) 
+                if (_red != value) 
                 {
-                    _backGroundColor = value;
+                    _red = value;
                     OnPropertyChanged();
+                    UpdateBackgroundBrush();
                 }
             }
+        }
+
+        private byte _green = 255;
+
+        public byte Green
+        {
+            get => _green;
+            set
+            {
+                if (_green != value)
+                {
+                    _green = value;
+                    OnPropertyChanged();
+                    UpdateBackgroundBrush();
+                }
+            }
+        }
+
+        private byte _blue = 255;
+
+        public byte Blue
+        {
+            get => _blue;
+            set
+            {
+                if (_blue != value)
+                {
+                    _blue = value;
+                    OnPropertyChanged();
+                    UpdateBackgroundBrush();
+                }
+            }
+        }
+
+        private SolidColorBrush _backGroundBrush = new SolidColorBrush(Colors.White);
+        public SolidColorBrush BackGroundBrush
+        {
+            get => _backGroundBrush;
+            set
+            {
+                _backGroundBrush = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private void UpdateBackgroundBrush()
+        {
+            BackGroundBrush = new SolidColorBrush(Color.FromRgb(Red, Green, Blue));
         }
 
         private bool _isDualPanelMode = true;
@@ -72,7 +122,10 @@ namespace FileManager.ViewModels
             RightPanel.Initialize(config.RightFilePath);
 
             IsDualPanelMode = config.IsDualPanelMode;
-            BackGroundColor = config.BackGroundColorHex;
+
+            Red = config.BgRed;
+            Green = config.BgGreen;
+            Blue = config.BgBlue;
         }
 
         public void SaveSettings()
@@ -82,7 +135,10 @@ namespace FileManager.ViewModels
                 LeftFilePath = LeftPanel.CurrentValidPath,
                 RightFilePath = RightPanel.CurrentValidPath,
                 IsDualPanelMode = IsDualPanelMode,
-                BackGroundColorHex = BackGroundColor
+
+                BgRed = Red,
+                BgGreen = Green,
+                BgBlue = Blue
             };
 
             _settingsManager.SaveSettings(config);

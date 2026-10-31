@@ -39,20 +39,28 @@ namespace FileManager.Views
 
         private void ColorSelectionMenuItem_Click(object sender, RoutedEventArgs e)
         {
-            // 1. Создаем экземпляры ViewModel и самого Окна
-            var colorViewModel = new ColorSelectionViewModel();
-            var colorSelectionWindow = new ColorSelection
+            if (DataContext is MainViewModel mainVm)
             {
-                Owner = this,
-                DataContext = colorViewModel
-            };
-
-            if (colorSelectionWindow.ShowDialog() == true)
-            {
-                // 3. Если пользователь нажал "Сохранить", обновляем цвет в MainViewModel
-                if (DataContext is MainViewModel mainVm)
+                // Передаем текущие цвета из MainViewModel в окно выбора
+                var colorViewModel = new ColorSelectionViewModel
                 {
-                    mainVm.BackGroundColor = colorViewModel.SelectedColorHex;
+                    Red = mainVm.Red,
+                    Green = mainVm.Green,
+                    Blue = mainVm.Blue
+                };
+
+                var colorSelectionWindow = new ColorSelection
+                {
+                    Owner = this,
+                    DataContext = colorViewModel
+                };
+
+                if (colorSelectionWindow.ShowDialog() == true)
+                {
+                    // Если пользователь сохранил, обновляем цвета в MainViewModel
+                    mainVm.Red = colorViewModel.Red;
+                    mainVm.Green = colorViewModel.Green;
+                    mainVm.Blue = colorViewModel.Blue;
                 }
             }
         }
