@@ -21,6 +21,10 @@
             <Grid Grid.Row="0" Margin="0,0,0,5">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
+                    <!-- Кнопка Назад -->
+                    <ColumnDefinition Width="Auto" />
+                    <!-- Кнопка Вперед -->
+                    <ColumnDefinition Width="Auto" />
                     <!-- Кнопка Наверх -->
                     <ColumnDefinition Width="2*" />
                     <!-- Адресная строка -->
@@ -31,13 +35,27 @@
                 </Grid.ColumnDefinitions>
 
                 <Button Grid.Column="0" 
+                Content="←" 
+                Command="{Binding GoBackCommand}" 
+                Margin="0,0,5,0" 
+                Padding="8,2" 
+                ToolTip="Назад"/>
+
+                <Button Grid.Column="1" 
+                Content="→" 
+                Command="{Binding GoForwardCommand}" 
+                Margin="0,0,5,0" 
+                Padding="8,2" 
+                ToolTip="Вперед"/>
+
+                <Button Grid.Column="2" 
                 Content="↑" 
                 Command="{Binding GoUpCommand}" 
                 Margin="0,0,5,0" 
                 Padding="8,2" 
                 ToolTip="На уровень вверх"/>
 
-                <TextBox Grid.Column="1" 
+                <TextBox Grid.Column="3" 
                 Text="{Binding FilePath, UpdateSourceTrigger=PropertyChanged}" 
                 VerticalContentAlignment="Center" 
                 Padding="3" 
@@ -49,7 +67,7 @@
                 </TextBox>
 
                 <!-- Поле рекурсивного поиска -->
-                <TextBox Grid.Column="2" 
+                <TextBox Grid.Column="4" 
                 Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" 
                 VerticalContentAlignment="Center" 
                 Padding="3" 
@@ -60,7 +78,7 @@
                     </TextBox.InputBindings>
                 </TextBox>
 
-                <Button Grid.Column="3" 
+                <Button Grid.Column="5" 
                 Content="↻" 
                 Command="{Binding RefreshCommand}" 
                 Padding="8,2"
@@ -91,20 +109,34 @@
                                     Binding="{Binding Name}" 
                                     Width="*" />
 
+                <!-- Путь файла (виден только при поиске) -->
+                <DataGridTextColumn x:Name="PathColumn" 
+                    Header="Путь"
+                    Binding="{Binding FullPath}"
+                    Width="190"
+                    Visibility="Collapsed">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="Gray"/>
+                            <Setter Property="ToolTip" Value="{Binding FullPath}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
                 <!-- Дата изменения -->
                 <DataGridTextColumn Header="Дата изменения" 
                     Binding="{Binding LastModified, StringFormat={}{0:dd.MM.yyyy HH:mm}}" 
-                    Width="130" />
+                    Width="105" />
                 
                 <!-- Расширение -->
                 <DataGridTextColumn Header="Тип" 
                                     Binding="{Binding FileExtension}" 
-                                    Width="60" />
+                                    Width="40" />
 
                 <!-- Размер -->
                 <DataGridTextColumn Header="Размер" 
                                     Binding="{Binding SizeDisplay}" 
-                                    Width="90" />
+                                    Width="65" />
             </DataGrid.Columns>
         </DataGrid>
 

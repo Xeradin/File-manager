@@ -1,6 +1,7 @@
 ﻿using FileManager.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -24,6 +25,30 @@ namespace FileManager.Views
         public FilePanelView()
         {
             InitializeComponent();
+            DataContextChanged += OnDataContextChanged;
+        }
+
+        private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (e.OldValue is INotifyPropertyChanged oldVm)
+                oldVm.PropertyChanged -= OnVmPropertyChanged;
+
+            if (e.NewValue is INotifyPropertyChanged newVm)
+                newVm.PropertyChanged += OnVmPropertyChanged;
+
+            UpdatePathColumn();
+        }
+
+        private void OnVmPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(FilePanelViewModel.IsSearching))
+                UpdatePathColumn();
+        }
+
+        private void UpdatePathColumn()
+        {
+            if (DataContext is FilePanelViewModel vm)
+                PathColumn.Visibility = vm.IsSearching ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 }
