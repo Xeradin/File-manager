@@ -39,6 +39,21 @@ namespace FileManager.ViewModels
             }
         }
 
+        private readonly List<string> _history = new List<string>();
+        private int _currentIndex = -1;
+        private bool _isNavigatingHistory = false;
+
+        private bool _isSearching = false;
+        public bool IsSearching 
+        {
+            get => _isSearching;
+            set 
+            {
+                _isSearching = value;
+                OnPropertyChanged();
+            }
+        }
+
         private string _searchQuery = "";
 
         public string SearchQuery
@@ -93,6 +108,8 @@ namespace FileManager.ViewModels
 
         public ICommand OpenItemCommand { get; }
         public ICommand GoUpCommand { get; }
+        public ICommand GoBackCommand { get; }
+        public ICommand GoForwardCommand { get; }
 
         public ICommand RefreshCommand { get; }
 
@@ -104,6 +121,8 @@ namespace FileManager.ViewModels
         {
             OpenItemCommand = new RelayCommand(OpenItem);
             GoUpCommand = new RelayCommand(GoUp);
+            GoBackCommand = new RelayCommand(GoBack, CanGoBack);
+            GoForwardCommand = new RelayCommand(GoForward, CanGoForward);
             RefreshCommand = new RelayCommand(Refresh);
             ApplyPathCommand = new RelayCommand(ApplyPath);
             SearchCommand = new RelayCommand(Search);
@@ -138,6 +157,50 @@ namespace FileManager.ViewModels
             }
         }
 
+        private bool CanGoBack() => _currentIndex > 0;
+        private bool CanGoForward() => _currentIndex < _history.Count - 1;
+
+        private void GoBack()
+        {
+            if (!CanGoBack()) return;
+
+            _isNavigatingHistory = true;
+            _currentIndex--;
+            string targetPath = _history[_currentIndex];
+
+            LoadDirectoryInternal(targetPath);
+            _isNavigatingHistory = false;
+        }
+
+        private void GoForward()
+        {
+            if (!CanGoForward()) return;
+
+            _isNavigatingHistory = true;
+            _currentIndex++;
+            string targetPath = _history[_currentIndex];
+
+            LoadDirectoryInternal(targetPath);
+            _isNavigatingHistory = false;
+
+        }
+
+        private void AddToHistory(string path)
+        {
+            if (_isNavigatingHistory) return;
+
+            if (_currentIndex < _history.Count - 1)
+            {
+                _history.RemoveRange(_currentIndex + 1, _history.Count - (_currentIndex + 1));
+            }
+
+            // Избегаем дублирования подряд
+            if (_history.Count == 0 || _history[_history.Count - 1] != path)
+            {
+                _history.Add(path);
+                _currentIndex = _history.Count - 1;
+            }
+        }
 
         private CancellationTokenSource _searchCts;
 
@@ -153,6 +216,7 @@ namespace FileManager.ViewModels
             if (string.IsNullOrWhiteSpace(SearchQuery))
             {
                 _searchCts?.Cancel();
+                IsSearching = false;
                 CurrentItems = DIR_Items;
                 StatusText = $"Элементов: {DIR_Items.Count}";
                 return;
@@ -179,6 +243,8 @@ namespace FileManager.ViewModels
 
             var counters = new SearchCounters();
 
+            IsSearching = true;
+
             try
             {
                 await Task.Run(() =>
@@ -192,10 +258,12 @@ namespace FileManager.ViewModels
             {
                 if (ReferenceEquals(_searchCts, cts))
                     StatusText = $"Элементов: {DIR_Items.Count}";
+                IsSearching = false;
             }
             catch (Exception ex)
             {
                 StatusText = $"Ошибка поиска: {ex.Message}";
+                IsSearching = false;
             }
         }
 
@@ -268,7 +336,18 @@ namespace FileManager.ViewModels
 
         public void LoadDirectory(string path)
         {
+            if (string.IsNullOrEmpty(path) || !Directory.Exists(path)) return;
+
+            // Пользовательский переход
+            AddToHistory(path);
+
+            LoadDirectoryInternal(path);
+        }
+
+        private void LoadDirectoryInternal(string path)
+        {
             _searchCts?.Cancel();
+            IsSearching = false;
 
             if (string.IsNullOrEmpty(path) || !Directory.Exists(path))
             {
@@ -279,10 +358,10 @@ namespace FileManager.ViewModels
             _filePath = path;
             _currentValidPath = path;
             OnPropertyChanged(nameof(FilePath));
+
             try
             {
                 DIR_Items.Clear();
-
                 SelectedItem = null;
 
                 var dirInfo = new DirectoryInfo(path);
