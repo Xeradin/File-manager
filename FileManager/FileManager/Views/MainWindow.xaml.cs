@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using FileManager.ViewModels;
+using ColorSelection;
 
 namespace FileManager.Views
 {
@@ -49,7 +50,7 @@ namespace FileManager.Views
                     Blue = mainVm.Blue
                 };
 
-                var colorSelectionWindow = new ColorSelection
+                var colorSelectionWindow = new ColorSelectionWindow
                 {
                     Owner = this,
                     DataContext = colorViewModel

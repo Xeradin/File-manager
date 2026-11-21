@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Shapes;
+using MVVM.Core;
 
 namespace FileManager.ViewModels
 {

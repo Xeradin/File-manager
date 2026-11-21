@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Windows.Media;
+using MVVM.Core;
 
 namespace FileManager.ViewModels
 {
