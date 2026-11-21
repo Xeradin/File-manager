@@ -11,52 +11,78 @@
             <RowDefinition Height="60"/>
             <RowDefinition Height="60"/>
             <RowDefinition Height="60"/>
-            <RowDefinition Height="60"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="30"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Content="{Binding Red}" ContentStringFormat="Red: {0:F0}" HorizontalAlignment="Center" Margin="0,7,0,0" />
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+            <Label Grid.Row="0" Grid.ColumnSpan="2" Content="{Binding Red}" ContentStringFormat="Red: {0:F0}" HorizontalAlignment="Center" Margin="0,2,0,0" />
         <Slider 
-            Grid.Row="0" 
+            Grid.Row="0"
+            Grid.ColumnSpan="2"
             VerticalAlignment="Center" 
             Maximum="255" 
             Value="{Binding Red, UpdateSourceTrigger=PropertyChanged}"
             TickFrequency="1"
-            IsSnapToTickEnabled="True"
-            Width="350"/>
+            IsSnapToTickEnabled="True" 
+            Margin="15,0,15,0"/>
 
-        <Label Grid.Row="1" Content="{Binding Green}" ContentStringFormat="Green: {0:F0}" HorizontalAlignment="Center" Margin="0,7,0,0" />
+        <Label Grid.Row="1" Grid.ColumnSpan="2" Content="{Binding Green}" ContentStringFormat="Green: {0:F0}" HorizontalAlignment="Center" Margin="0,2,0,0" />
         <Slider 
-            Grid.Row="1" 
+            Grid.Row="1"
+            Grid.ColumnSpan="2"
             VerticalAlignment="Center" 
             Maximum="255" 
             Value="{Binding Green, UpdateSourceTrigger=PropertyChanged}"
             TickFrequency="1"
-            IsSnapToTickEnabled="True" 
-            Width="350"/>
+            IsSnapToTickEnabled="True"
+            Margin="15,0,15,0"/>
 
-        <Label Grid.Row="2" Content="{Binding Blue}" ContentStringFormat="Blue: {0:F0}" HorizontalAlignment="Center" Margin="0,7,0,0" />
+        <Label Grid.Row="2" Grid.ColumnSpan="2" Content="{Binding Blue}" ContentStringFormat="Blue: {0:F0}" HorizontalAlignment="Center" Margin="0,2,0,0" />
         <Slider 
             Grid.Row="2" 
+            Grid.ColumnSpan="2"
             VerticalAlignment="Center" 
             Maximum="255" 
             Value="{Binding Blue, UpdateSourceTrigger=PropertyChanged}"
             TickFrequency="1"
             IsSnapToTickEnabled="True"
-            Width="350"/>
+            Margin="15,0,15,0"/>
 
         <TextBox
-            Grid.Row="3" 
-            HorizontalAlignment="Center" 
+            Grid.Row="3"
+            Grid.RowSpan="2"
+            Grid.Column="0"
+            HorizontalAlignment="Left" 
             Width="60" Height="60" 
             VerticalAlignment="Center" 
             IsReadOnly="True" 
-            Background="{Binding BackColor}">
+            Background="{Binding BackColor}" 
+            Margin="15,0,0,0">
         </TextBox>
 
-        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
-            <Button Content="Сохранить" IsDefault="True" Width="75" Height="25" Margin="0,0,10,0" Click="Save_Click"/>
-            <Button Content="Отмена" IsCancel="True" Width="75" Height="25" Click="Cancel_Click"/>
-        </StackPanel>
+        <Label Grid.Row="3" Grid.Column="1" Content="Hex код цвета:" Margin="0,6,0,0"/>
+        <TextBox
+            Grid.Row="4"
+            Grid.Column="1"
+            HorizontalAlignment="Left"
+            Width="80" Height="20"
+            VerticalAlignment="Center"
+            Margin="5,0,0,0"
+            MaxLength="7"
+            Text="{Binding HexColor, UpdateSourceTrigger=PropertyChanged}">
+        </TextBox>
+
+        <UniformGrid Grid.Row="5" Grid.ColumnSpan="2"
+             Rows="1" Columns="2"
+             Margin="15,10,15,10">
+            <Button Content="Сохранить" IsDefault="True" Height="25" Margin="30,0,30,0" Click="Save_Click"/>
+            <Button Content="Отмена" IsCancel="True" Height="25" Margin="30,0,30,0" Click="Cancel_Click"/>
+        </UniformGrid>
     </Grid>
 </Window>
