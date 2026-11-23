@@ -13,12 +13,12 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Shapes;
 using MVVM.Core;
+using Serilog;
 
 namespace FileManager.ViewModels
 {
     public class FilePanelViewModel : ViewModelBase
     {
-
         private string _filePath = @"C:\";
         private string _currentValidPath = @"C:\"; // Последний заведомо рабочий путь
 
@@ -39,6 +39,8 @@ namespace FileManager.ViewModels
                 }
             }
         }
+
+        private static readonly ILogger _log = Log.ForContext<FilePanelViewModel>();
 
         private readonly List<string> _history = new List<string>();
         private int _currentIndex = -1;
@@ -144,6 +146,7 @@ namespace FileManager.ViewModels
             if (!ValidationService.IsValidPathFormat(FilePath))
             {
                 StatusText = "Ошибка: некорректный формат пути";
+                _log.Warning("Некорректный формат пути: {Path}", FilePath);
                 return;
             }
 
@@ -155,6 +158,7 @@ namespace FileManager.ViewModels
             else
             {
                 StatusText = $"Ошибка: папка '{FilePath}' не существует";
+                _log.Warning("Папка не существует: {Path}", FilePath);
             }
         }
 
@@ -401,6 +405,7 @@ namespace FileManager.ViewModels
             catch (UnauthorizedAccessException)
             {
                 StatusText = "Ошибка: Нет доступа к данной папке";
+                _log.Warning("Нет доступа к папке {Path}", path);
             }
             catch (Exception ex)
             {

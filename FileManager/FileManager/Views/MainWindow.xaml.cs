@@ -65,5 +65,10 @@ namespace FileManager.Views
                 }
             }
         }
+
+        private void EventLogMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

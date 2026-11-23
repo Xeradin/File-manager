@@ -40,6 +40,9 @@
             <MenuItem Header="_Вид">
                 <MenuItem Header="_Фон" Click="ColorSelectionMenuItem_Click"/>
             </MenuItem>
+            <MenuItem Header="_Информация">
+                <MenuItem Header="_Журнал событий" Click="EventLogMenuItem_Click"/>
+            </MenuItem>
             <MenuItem Header="_Справка">
                 <MenuItem Header="_Об авторе"/>
                 <MenuItem Header="_О программе"/>
