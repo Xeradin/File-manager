@@ -3,8 +3,16 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:conv="clr-namespace:FileManager.Converters"
+             xmlns:vm="clr-namespace:FileManager.ViewModels"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
              mc:Ignorable="d" 
              d:DesignHeight="500" d:DesignWidth="550">
+
+    <UserControl.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVis" Invert="False"/>
+        <conv:BoolToVisibilityConverter x:Key="InverseBoolToVis" Invert="True"/>
+    </UserControl.Resources>
 
     <Grid Margin="5">
         <Grid.RowDefinitions>
@@ -18,7 +26,7 @@
 
         <DockPanel Grid.Row="0" Margin="0,0,0,5">
             <!-- Верхняя панель навигации и поиска -->
-            <Grid Grid.Row="0" Margin="0,0,0,5">
+            <Grid Margin="0,0,0,5">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <!-- Кнопка Назад -->
@@ -35,32 +43,32 @@
                 </Grid.ColumnDefinitions>
 
                 <Button Grid.Column="0" 
-                Content="←" 
-                Command="{Binding GoBackCommand}" 
-                Margin="0,0,5,0" 
-                Padding="8,2" 
-                ToolTip="Назад"/>
+                        Content="←" 
+                        Command="{Binding GoBackCommand}" 
+                        Margin="0,0,5,0" 
+                        Padding="8,2" 
+                        ToolTip="Назад"/>
 
                 <Button Grid.Column="1" 
-                Content="→" 
-                Command="{Binding GoForwardCommand}" 
-                Margin="0,0,5,0" 
-                Padding="8,2" 
-                ToolTip="Вперед"/>
+                        Content="→" 
+                        Command="{Binding GoForwardCommand}" 
+                        Margin="0,0,5,0" 
+                        Padding="8,2" 
+                        ToolTip="Вперед"/>
 
                 <Button Grid.Column="2" 
-                Content="↑" 
-                Command="{Binding GoUpCommand}" 
-                Margin="0,0,5,0" 
-                Padding="8,2" 
-                ToolTip="На уровень вверх"/>
+                        Content="↑" 
+                        Command="{Binding GoUpCommand}" 
+                        Margin="0,0,5,0" 
+                        Padding="8,2" 
+                        ToolTip="На уровень вверх"/>
 
                 <TextBox Grid.Column="3" 
-                Text="{Binding FilePath, UpdateSourceTrigger=PropertyChanged}" 
-                VerticalContentAlignment="Center" 
-                Padding="3" 
-                Margin="0,0,5,0"
-                ToolTip="Текущий путь">
+                         Text="{Binding FilePath, UpdateSourceTrigger=PropertyChanged}" 
+                         VerticalContentAlignment="Center" 
+                         Padding="3" 
+                         Margin="0,0,5,0"
+                         ToolTip="Текущий путь">
                     <TextBox.InputBindings>
                         <KeyBinding Key="Enter" Command="{Binding ApplyPathCommand}" />
                     </TextBox.InputBindings>
@@ -68,53 +76,71 @@
 
                 <!-- Поле рекурсивного поиска -->
                 <TextBox Grid.Column="4" 
-                Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" 
-                VerticalContentAlignment="Center" 
-                Padding="3" 
-                Margin="0,0,5,0"
-                ToolTip="Поиск в текущей директории">
+                         Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" 
+                         VerticalContentAlignment="Center" 
+                         Padding="3" 
+                         Margin="0,0,5,0"
+                         ToolTip="Поиск в текущей директории">
                     <TextBox.InputBindings>
                         <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
                     </TextBox.InputBindings>
                 </TextBox>
 
                 <Button Grid.Column="5" 
-                Content="↻" 
-                Command="{Binding RefreshCommand}" 
-                Padding="8,2"
-                ToolTip="Обновить"/>
+                        Content="↻" 
+                        Command="{Binding RefreshCommand}" 
+                        Padding="8,2"
+                        ToolTip="Обновить"/>
             </Grid>
         </DockPanel>
-        
+
         <!-- Таблица файлов и папок -->
-        <DataGrid Grid.Row="1"
-                  ItemsSource="{Binding CurrentItems}"
-                  SelectedItem="{Binding SelectedItem}"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  SelectionMode="Single"
-                  GridLinesVisibility="None"
-                  HeadersVisibility="Column"
-                  Background="White">
+        <DataGrid x:Name="FilesDataGrid"
+            Grid.Row="1"
+            ItemsSource="{Binding CurrentItems}"
+            SelectedItem="{Binding SelectedItem}"
+            AutoGenerateColumns="False"
+            IsReadOnly="False"
+            SelectionMode="Single"
+            GridLinesVisibility="None"
+            HeadersVisibility="Column"
+            Background="White"
+            ContextMenuOpening="FilesDataGrid_ContextMenuOpening"
+            BeginningEdit="FilesDataGrid_BeginningEdit"
+            CellEditEnding="FilesDataGrid_CellEditEnding">
 
             <!-- Обработка двойного клика для входа в папку -->
-            <DataGrid.InputBindings>
-                <MouseBinding MouseAction="LeftDoubleClick" 
-                              Command="{Binding OpenItemCommand}" />
-            </DataGrid.InputBindings>
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <EventSetter Event="MouseDoubleClick" Handler="DataGridRow_MouseDoubleClick"/>
+                </Style>
+            </DataGrid.RowStyle>
 
             <DataGrid.Columns>
                 <!-- Имя файла/папки -->
-                <DataGridTextColumn Header="Имя" 
-                                    Binding="{Binding Name}" 
-                                    Width="*" />
+                <DataGridTemplateColumn Header="Имя" Width="*" IsReadOnly="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" Padding="2,0"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <TextBox Text="{Binding Name, UpdateSourceTrigger=Explicit}"
+                             Loaded="RenameTextBox_Loaded"
+                             KeyDown="RenameTextBox_KeyDown"
+                             VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </DataGridTemplateColumn>
 
                 <!-- Путь файла (виден только при поиске) -->
                 <DataGridTextColumn x:Name="PathColumn" 
-                    Header="Путь"
-                    Binding="{Binding FullPath}"
-                    Width="190"
-                    Visibility="Collapsed">
+                                    IsReadOnly="True"
+                                    Header="Путь"
+                                    Binding="{Binding FullPath}"
+                                    Width="190"
+                                    Visibility="Collapsed">
                     <DataGridTextColumn.ElementStyle>
                         <Style TargetType="TextBlock">
                             <Setter Property="Foreground" Value="Gray"/>
@@ -124,20 +150,141 @@
                 </DataGridTextColumn>
 
                 <!-- Дата изменения -->
-                <DataGridTextColumn Header="Дата изменения" 
-                    Binding="{Binding LastModified, StringFormat={}{0:dd.MM.yyyy HH:mm}}" 
-                    Width="105" />
-                
+                <DataGridTextColumn Header="Дата изменения"
+                                    IsReadOnly="True"
+                                    Binding="{Binding LastModified, StringFormat={}{0:dd.MM.yyyy HH:mm}}" 
+                                    Width="105" />
+
                 <!-- Расширение -->
-                <DataGridTextColumn Header="Тип" 
+                <DataGridTextColumn Header="Тип"
+                                    IsReadOnly="True"
                                     Binding="{Binding FileExtension}" 
                                     Width="40" />
 
                 <!-- Размер -->
-                <DataGridTextColumn Header="Размер" 
+                <DataGridTextColumn Header="Размер"
+                                    IsReadOnly="True"
                                     Binding="{Binding SizeDisplay}" 
                                     Width="65" />
             </DataGrid.Columns>
+
+            <!-- Контекстное меню -->
+            <DataGrid.ContextMenu>
+                <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+
+                    <!-- Меню для пкм на файл -->
+                    <MenuItem Header="Открыть"
+                              Command="{Binding OpenItemCommand}"
+                              FontWeight="SemiBold"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+                    <MenuItem Header="Открыть с помощью"
+                              Command="{Binding OpenWithCommand}"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+                    <Separator Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+
+                    <MenuItem Header="Добавить в архив"
+                              Command="{Binding ArchiveCommand}"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+                    <MenuItem Header="Отправить"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}">
+                        <MenuItem Header="На рабочий стол" Command="{Binding SendToDesktopCommand}"/>
+                        <MenuItem Header="В документы" Command="{Binding SendToDocumentsCommand}"/>
+                    </MenuItem>
+                    <Separator Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+
+                    <MenuItem Header="Вырезать"
+                              Command="{Binding CutCommand}"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+                    <MenuItem Header="Копировать"
+                              Command="{Binding CopyCommand}"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+                    <Separator Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+
+                    <MenuItem Header="Создать ярлык"
+                              Command="{Binding CreateShortcutCommand}"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+                    <MenuItem Header="Удалить"
+                              Command="{Binding DeleteCommand}"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+                    <MenuItem Header="Переименовать"
+                              Command="{Binding RenameCommand}"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+                    <Separator Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+
+                    <MenuItem Header="Свойства"
+                              Command="{Binding PropertiesCommand}"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource BoolToVis}}"/>
+
+                    <!-- Меню для пкм в пустое место -->
+                    <MenuItem Header="Сортировка"
+                        Visibility="{Binding IsItemContextMenu, Converter={StaticResource InverseBoolToVis}}">
+
+                        <!-- Критерии сортировки -->
+                        <MenuItem Header="Имя"
+                            IsCheckable="True"
+                            IsChecked="{Binding IsSortByName, Mode=OneWay}"
+                            Command="{Binding SetSortCriterionCommand}"
+                            CommandParameter="{x:Static vm:SortCriterion.Name}"/>
+
+                        <MenuItem Header="Дата изменения"
+                            IsCheckable="True"
+                            IsChecked="{Binding IsSortByDate, Mode=OneWay}"
+                            Command="{Binding SetSortCriterionCommand}"
+                            CommandParameter="{x:Static vm:SortCriterion.DateModified}"/>
+
+                        <MenuItem Header="Тип"
+                            IsCheckable="True"
+                            IsChecked="{Binding IsSortByType, Mode=OneWay}"
+                            Command="{Binding SetSortCriterionCommand}"
+                            CommandParameter="{x:Static vm:SortCriterion.Type}"/>
+
+                        <MenuItem Header="Размер"
+                            IsCheckable="True"
+                            IsChecked="{Binding IsSortBySize, Mode=OneWay}"
+                            Command="{Binding SetSortCriterionCommand}"
+                            CommandParameter="{x:Static vm:SortCriterion.Size}"/>
+
+                        <Separator/>
+
+                        <!-- Направление сортировки -->
+                        <MenuItem Header="По возрастанию"
+                            IsCheckable="True"
+                            IsChecked="{Binding IsSortAscending, Mode=OneWay}"
+                            Command="{Binding SetSortDirectionCommand}">
+                            <MenuItem.CommandParameter>
+                                <sys:Boolean>False</sys:Boolean>
+                            </MenuItem.CommandParameter>
+                        </MenuItem>
+
+                        <MenuItem Header="По убыванию"
+                            IsCheckable="True"
+                            IsChecked="{Binding IsSortDescending, Mode=OneWay}"
+                            Command="{Binding SetSortDirectionCommand}">
+                            <MenuItem.CommandParameter>
+                                <sys:Boolean>True</sys:Boolean>
+                            </MenuItem.CommandParameter>
+                        </MenuItem>
+
+                    </MenuItem>
+
+                    <MenuItem Header="Обновить"
+                              Command="{Binding RefreshCommand}"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource InverseBoolToVis}}"/>
+
+                    <MenuItem Header="Создать"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource InverseBoolToVis}}">
+                        <MenuItem Header="Папку" Command="{Binding CreateFolderCommand}"/>
+                        <MenuItem Header="Текстовый файл" Command="{Binding CreateFileCommand}"/>
+                    </MenuItem>
+
+                    <Separator Visibility="{Binding IsItemContextMenu, Converter={StaticResource InverseBoolToVis}}"/>
+
+                    <MenuItem Header="Свойства"
+                              Command="{Binding CurrentFolderPropertiesCommand}"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource InverseBoolToVis}}"/>
+
+                </ContextMenu>
+            </DataGrid.ContextMenu>
         </DataGrid>
 
         <!-- Нижняя инфо-строка -->

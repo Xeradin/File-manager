@@ -40,6 +40,79 @@ namespace FileManager.ViewModels
             }
         }
 
+        private bool _isItemContextMenu;
+        public bool IsItemContextMenu
+        {
+            get => _isItemContextMenu;
+            set
+            {
+                if (_isItemContextMenu != value)
+                {
+                    _isItemContextMenu = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private bool _isEditing;
+        public bool IsEditing
+        {
+            get => _isEditing;
+            set
+            {
+                if (_isEditing != value)
+                {
+                    _isEditing = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public event Action<FileItemViewModel> RequestBeginEditItem;
+
+        private readonly FileSystemOperationsService _opsService = new FileSystemOperationsService();
+
+        private SortCriterion _currentSortCriterion = SortCriterion.Name;
+        public SortCriterion CurrentSortCriterion
+        {
+            get => _currentSortCriterion;
+            set
+            {
+                if (_currentSortCriterion != value)
+                {
+                    _currentSortCriterion = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsSortByName));
+                    OnPropertyChanged(nameof(IsSortByDate));
+                    OnPropertyChanged(nameof(IsSortByType));
+                    OnPropertyChanged(nameof(IsSortBySize));
+                    ApplySorting();
+                }
+            }
+        }
+
+        private bool _isSortDescending = false; // по умолчанию false = "По возрастанию"
+        public bool IsSortDescending
+        {
+            get => _isSortDescending;
+            set
+            {
+                if (_isSortDescending != value)
+                {
+                    _isSortDescending = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsSortAscending));
+                    ApplySorting();
+                }
+            }
+        }
+
+        public bool IsSortByName => CurrentSortCriterion == SortCriterion.Name;
+        public bool IsSortByDate => CurrentSortCriterion == SortCriterion.DateModified;
+        public bool IsSortByType => CurrentSortCriterion == SortCriterion.Type;
+        public bool IsSortBySize => CurrentSortCriterion == SortCriterion.Size;
+        public bool IsSortAscending => !IsSortDescending;
+
         private static readonly ILogger _log = Log.ForContext<FilePanelViewModel>();
 
         private readonly List<string> _history = new List<string>();
@@ -115,10 +188,16 @@ namespace FileManager.ViewModels
         public ICommand GoForwardCommand { get; }
 
         public ICommand RefreshCommand { get; }
-
         public ICommand ApplyPathCommand { get; }
-
         public ICommand SearchCommand { get;  }
+
+        public ICommand CreateFolderCommand { get; }
+        public ICommand CreateFileCommand { get; }
+        public ICommand SetSortCriterionCommand { get; }
+        public ICommand SetSortDirectionCommand { get; }
+        public ICommand CurrentFolderPropertiesCommand { get; }
+
+
 
         public FilePanelViewModel()
         {
@@ -126,9 +205,16 @@ namespace FileManager.ViewModels
             GoUpCommand = new RelayCommand(GoUp);
             GoBackCommand = new RelayCommand(GoBack, CanGoBack);
             GoForwardCommand = new RelayCommand(GoForward, CanGoForward);
+
             RefreshCommand = new RelayCommand(Refresh);
             ApplyPathCommand = new RelayCommand(ApplyPath);
             SearchCommand = new RelayCommand(Search);
+
+            CreateFolderCommand = new RelayCommand(CreateFolder);
+            CreateFileCommand = new RelayCommand(CreateFile);
+            SetSortCriterionCommand = new RelayCommand(OnSetSortCriterion);
+            SetSortDirectionCommand = new RelayCommand(OnSetSortDirection);
+            CurrentFolderPropertiesCommand = new RelayCommand(ShowCurrentFolderProperties);
 
             // Инициализация стартовой директории
             LoadDirectory(_filePath);
@@ -400,6 +486,7 @@ namespace FileManager.ViewModels
                 }
 
                 CurrentItems = DIR_Items;
+                ApplySorting();
                 StatusText = $"Элементов: {DIR_Items.Count}";
             }
             catch (UnauthorizedAccessException)
@@ -472,5 +559,147 @@ namespace FileManager.ViewModels
             }
             return $"{len:0.##} {sizes[order]}";
         }
+
+        private void OnSetSortCriterion(object parameter)
+        {
+            if (parameter is SortCriterion criterion)
+            {
+                CurrentSortCriterion = criterion;
+            }
+        }
+
+        private void OnSetSortDirection(object parameter)
+        {
+            if (parameter is bool descending)
+            {
+                IsSortDescending = descending;
+            }
+        }
+
+        private void ApplySorting()
+        {
+            if (CurrentItems == null || CurrentItems.Count == 0) return;
+
+            IOrderedEnumerable<FileItemViewModel> ordered;
+
+            switch (CurrentSortCriterion)
+            {
+                case SortCriterion.DateModified:
+                    ordered = IsSortDescending
+                        ? CurrentItems.OrderBy(i => !i.IsDirectory).ThenByDescending(i => i.LastModified)
+                        : CurrentItems.OrderBy(i => !i.IsDirectory).ThenBy(i => i.LastModified);
+                    break;
+
+                case SortCriterion.Type:
+                    ordered = IsSortDescending
+                        ? CurrentItems.OrderBy(i => !i.IsDirectory).ThenByDescending(i => i.FileExtension ?? string.Empty, StringComparer.OrdinalIgnoreCase)
+                        : CurrentItems.OrderBy(i => !i.IsDirectory).ThenBy(i => i.FileExtension ?? string.Empty, StringComparer.OrdinalIgnoreCase);
+                    break;
+
+                case SortCriterion.Size:
+                    ordered = IsSortDescending
+                        ? CurrentItems.OrderBy(i => !i.IsDirectory).ThenByDescending(i => i.SizeBytes)
+                        : CurrentItems.OrderBy(i => !i.IsDirectory).ThenBy(i => i.SizeBytes);
+                    break;
+
+                case SortCriterion.Name:
+                default:
+                    ordered = IsSortDescending
+                        ? CurrentItems.OrderBy(i => !i.IsDirectory).ThenByDescending(i => i.Name, StringComparer.OrdinalIgnoreCase)
+                        : CurrentItems.OrderBy(i => !i.IsDirectory).ThenBy(i => i.Name, StringComparer.OrdinalIgnoreCase);
+                    break;
+            }
+
+            var sortedList = ordered.ToList();
+            CurrentItems.Clear();
+            foreach (var item in sortedList)
+                CurrentItems.Add(item);
+
+            _log.Debug("Сортировка в {Path}: {Criterion}, Descending={Descending}",
+                _currentValidPath, CurrentSortCriterion, IsSortDescending);
+        }
+
+        private void CreateFolder()
+        {
+            try
+            {
+                var createdPath = _opsService.CreateFolder(_currentValidPath);
+                Refresh();
+
+                var createdItem = CurrentItems?.FirstOrDefault(i =>
+                string.Equals(i.FullPath, createdPath, StringComparison.OrdinalIgnoreCase));
+
+                if (createdItem != null)
+                {
+                    SelectedItem = createdItem;
+                    RequestBeginEditItem?.Invoke(createdItem);
+                }
+
+                StatusText = $"Создана папка: {System.IO.Path.GetFileName(createdPath)}";
+            }
+            catch (Exception ex)
+            {
+                _log.Error(ex, "Ошибка создания папки в {Path}", _currentValidPath);
+                StatusText = $"Ошибка создания папки: {ex.Message}";
+            }
+        }
+
+        private void CreateFile()
+        {
+            try
+            {
+                var createdPath = _opsService.CreateTextFile(_currentValidPath);
+                Refresh();
+
+                var createdItem = CurrentItems?.FirstOrDefault(i =>
+                string.Equals(i.FullPath, createdPath, StringComparison.OrdinalIgnoreCase));
+
+                if (createdItem != null)
+                {
+                    SelectedItem = createdItem;
+                    RequestBeginEditItem?.Invoke(createdItem);
+                }
+
+                StatusText = $"Создан файл: {System.IO.Path.GetFileName(createdPath)}";
+            }
+            catch (Exception ex)
+            {
+                _log.Error(ex, "Ошибка создания файла в {Path}", _currentValidPath);
+                StatusText = $"Ошибка создания файла: {ex.Message}";
+            }
+        }
+
+        private void ShowCurrentFolderProperties()
+        {
+            try
+            {
+                var props = _opsService.GetDirectoryProperties(_currentValidPath);
+                string message =
+                    $"Путь: {props.FullPath}\n" +
+                    $"Создана: {props.CreationTime:dd.MM.yyyy HH:mm}\n" +
+                    $"Изменена: {props.LastWriteTime:dd.MM.yyyy HH:mm}\n" +
+                    $"Папок: {props.FolderCount}, файлов: {props.FileCount}\n" +
+                    $"Размер файлов в папке: {FormatFileSize(props.TotalFilesSizeBytes)}";
+
+                System.Windows.MessageBox.Show(
+                    message,
+                    "Свойства папки",
+                    System.Windows.MessageBoxButton.OK,
+                    System.Windows.MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                _log.Error(ex, "Ошибка получения свойств папки {Path}", _currentValidPath);
+                StatusText = $"Ошибка свойств: {ex.Message}";
+            }
+        }
+    }
+
+    public enum SortCriterion
+    {
+        Name,
+        DateModified,
+        Type,
+        Size
     }
 }
