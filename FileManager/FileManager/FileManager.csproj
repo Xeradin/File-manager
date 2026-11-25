@@ -157,10 +157,12 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Models\FileSystemOperationsService.cs" />
     <Compile Include="Models\JsonSerializationManager.cs" />
     <Compile Include="Models\SettingsConfig.cs" />
     <Compile Include="Models\SettingsManager.cs" />
     <Compile Include="Models\ValidationService.cs" />
+    <Compile Include="Converters\BoolToVisibilityConverter.cs" />
     <Compile Include="ViewModels\FileItemViewModel.cs" />
     <Compile Include="ViewModels\FilePanelViewModel.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />
