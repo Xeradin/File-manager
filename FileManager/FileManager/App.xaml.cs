@@ -19,6 +19,8 @@ namespace FileManager
     /// </summary>
     public partial class App : Application
     {
+        public static string LogDbPath { get; private set; }
+
         protected override void OnStartup(StartupEventArgs e)
         {
             ConfigureLogging();
@@ -48,6 +50,8 @@ namespace FileManager
 
                 Directory.CreateDirectory(dir);
                 string dbPath = Path.Combine(dir, "logs.db");
+
+                LogDbPath = dbPath;
 
                 var config = new LoggerConfiguration()
 #if DEBUG

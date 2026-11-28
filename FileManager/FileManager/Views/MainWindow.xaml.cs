@@ -1,5 +1,8 @@
-﻿using System;
+﻿using ColorSelection;
+using FileManager.ViewModels;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,8 +15,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using FileManager.ViewModels;
-using ColorSelection;
+using EventLogPanel;
 
 namespace FileManager.Views
 {
@@ -22,6 +24,8 @@ namespace FileManager.Views
     /// </summary>
     public partial class MainWindow : Window
     {
+        private EventLog _eventLogWindow;
+
         private readonly MainViewModel _viewModel;
         public MainWindow()
         {
@@ -68,7 +72,24 @@ namespace FileManager.Views
 
         private void EventLogMenuItem_Click(object sender, RoutedEventArgs e)
         {
+            // Если окно уже открыто, не создаём второе, а выводим на передний план
+            if (_eventLogWindow != null)
+            {
+                _eventLogWindow.Activate();
+                return;
+            }
 
+            // Путь пустой, если логирование не удалось настроить при старте
+            if (string.IsNullOrEmpty(App.LogDbPath) || !File.Exists(App.LogDbPath))
+            {
+                MessageBox.Show("Файл журнала ещё не создан.", "Журнал событий",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            _eventLogWindow = new EventLog(App.LogDbPath) { Owner = this };
+            _eventLogWindow.Closed += (s, args) => _eventLogWindow = null;
+            _eventLogWindow.Show();
         }
     }
 }
