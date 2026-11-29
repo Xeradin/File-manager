@@ -11,9 +11,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Shapes;
 using MVVM.Core;
 using Serilog;
+using Microsoft.VisualBasic.FileIO;
 
 namespace FileManager.ViewModels
 {
@@ -69,6 +69,9 @@ namespace FileManager.ViewModels
         }
 
         public event Action<FileItemViewModel> RequestBeginEditItem;
+
+        private string _clipboardSourcePath;
+        private bool _clipboardIsCut;
 
         private readonly FileSystemOperationsService _opsService = new FileSystemOperationsService();
 
@@ -168,6 +171,8 @@ namespace FileManager.ViewModels
             }
         }
 
+        private bool HasSelectedItem() => SelectedItem != null && !string.IsNullOrWhiteSpace(SelectedItem.FullPath);
+
         public ObservableCollection<FileItemViewModel> DIR_Items { get; } = new ObservableCollection<FileItemViewModel>();
         public ObservableCollection<FileItemViewModel> Search_Items { get; } = new ObservableCollection<FileItemViewModel>();
 
@@ -196,6 +201,18 @@ namespace FileManager.ViewModels
         public ICommand SetSortCriterionCommand { get; }
         public ICommand SetSortDirectionCommand { get; }
         public ICommand CurrentFolderPropertiesCommand { get; }
+        public ICommand PasteCommand { get; }
+
+        public ICommand OpenWithCommand { get; }
+        public ICommand ArchiveCommand { get; }
+        public ICommand SendToDesktopCommand { get; }
+        public ICommand SendToDocumentsCommand { get; }
+        public ICommand CutCommand { get; }
+        public ICommand CopyCommand { get; }
+        public ICommand CreateShortcutCommand { get; }
+        public ICommand DeleteCommand { get; }
+        public ICommand RenameCommand { get; }
+        public ICommand PropertiesCommand { get; }
 
 
 
@@ -215,6 +232,18 @@ namespace FileManager.ViewModels
             SetSortCriterionCommand = new RelayCommand(OnSetSortCriterion);
             SetSortDirectionCommand = new RelayCommand(OnSetSortDirection);
             CurrentFolderPropertiesCommand = new RelayCommand(ShowCurrentFolderProperties);
+            PasteCommand = new RelayCommand(PasteItem, CanPaste);
+
+            OpenWithCommand = new RelayCommand(OpenWith, HasSelectedItem);
+            ArchiveCommand = new RelayCommand(ArchiveSelectedItem, HasSelectedItem);
+            SendToDesktopCommand = new RelayCommand(() => SendToSpecialFolder(Environment.SpecialFolder.Desktop), HasSelectedItem);
+            SendToDocumentsCommand = new RelayCommand(() => SendToSpecialFolder(Environment.SpecialFolder.MyDocuments), HasSelectedItem);
+            CutCommand = new RelayCommand(CutSelectedItem, HasSelectedItem);
+            CopyCommand = new RelayCommand(CopySelectedItem, HasSelectedItem);
+            CreateShortcutCommand = new RelayCommand(CreateShortcutForSelectedItem, HasSelectedItem);
+            DeleteCommand = new RelayCommand(DeleteSelectedItem, HasSelectedItem);
+            RenameCommand = new RelayCommand(RenameSelectedItem, HasSelectedItem);
+            PropertiesCommand = new RelayCommand(ShowSelectedItemProperties, HasSelectedItem);
 
             // Инициализация стартовой директории
             LoadDirectory(_filePath);
@@ -501,14 +530,32 @@ namespace FileManager.ViewModels
             }
         }
 
-        // Переход внутрь выделенной папки
+        // Папка открывается внутри панели, файл — системным приложением
         private void OpenItem()
         {
-            if (SelectedItem != null && SelectedItem.IsDirectory)
+            if (SelectedItem == null) return;
+
+            if (SelectedItem.IsDirectory)
             {
                 _currentValidPath = SelectedItem.FullPath;
                 FilePath = _currentValidPath;
                 LoadDirectory(_currentValidPath);
+                return;
+            }
+
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = SelectedItem.FullPath,
+                    UseShellExecute = true
+                });
+                StatusText = $"Открыт файл: {SelectedItem.Name}";
+            }
+            catch (Exception ex)
+            {
+                _log.Error(ex, "Ошибка открытия файла {Path}", SelectedItem.FullPath);
+                StatusText = $"Ошибка открытия файла: {ex.Message}";
             }
         }
 
@@ -627,7 +674,7 @@ namespace FileManager.ViewModels
                 Refresh();
 
                 var createdItem = CurrentItems?.FirstOrDefault(i =>
-                string.Equals(i.FullPath, createdPath, StringComparison.OrdinalIgnoreCase));
+                    string.Equals(i.FullPath, createdPath, StringComparison.OrdinalIgnoreCase));
 
                 if (createdItem != null)
                 {
@@ -635,7 +682,7 @@ namespace FileManager.ViewModels
                     RequestBeginEditItem?.Invoke(createdItem);
                 }
 
-                StatusText = $"Создана папка: {System.IO.Path.GetFileName(createdPath)}";
+                StatusText = $"Создана папка: {Path.GetFileName(createdPath)}";
             }
             catch (Exception ex)
             {
@@ -652,7 +699,7 @@ namespace FileManager.ViewModels
                 Refresh();
 
                 var createdItem = CurrentItems?.FirstOrDefault(i =>
-                string.Equals(i.FullPath, createdPath, StringComparison.OrdinalIgnoreCase));
+                    string.Equals(i.FullPath, createdPath, StringComparison.OrdinalIgnoreCase));
 
                 if (createdItem != null)
                 {
@@ -660,7 +707,7 @@ namespace FileManager.ViewModels
                     RequestBeginEditItem?.Invoke(createdItem);
                 }
 
-                StatusText = $"Создан файл: {System.IO.Path.GetFileName(createdPath)}";
+                StatusText = $"Создан файл: {Path.GetFileName(createdPath)}";
             }
             catch (Exception ex)
             {
@@ -691,6 +738,190 @@ namespace FileManager.ViewModels
             {
                 _log.Error(ex, "Ошибка получения свойств папки {Path}", _currentValidPath);
                 StatusText = $"Ошибка свойств: {ex.Message}";
+            }
+        }
+
+        private void OpenWith()
+        {
+            if (!HasSelectedItem() || SelectedItem.IsDirectory) return;
+
+            try
+            {
+                _opsService.OpenWithDialog(SelectedItem.FullPath);
+            }
+            catch (Exception ex)
+            {
+                _log.Error(ex, "Ошибка вызова 'Открыть с помощью' для {Path}", SelectedItem.FullPath);
+                StatusText = $"Ошибка: {ex.Message}";
+            }
+        }
+
+        private void ArchiveSelectedItem()
+        {
+            if (!HasSelectedItem()) return;
+
+            try
+            {
+                string zipPath = _opsService.ArchiveItem(SelectedItem.FullPath, _currentValidPath);
+                Refresh();
+                StatusText = $"Создан архив: {Path.GetFileName(zipPath)}";
+            }
+            catch (Exception ex)
+            {
+                _log.Error(ex, "Ошибка архивации {Path}", SelectedItem.FullPath);
+                StatusText = $"Ошибка архивации: {ex.Message}";
+            }
+        }
+
+        private void SendToSpecialFolder(Environment.SpecialFolder folder)
+        {
+            if (!HasSelectedItem()) return;
+
+            try
+            {
+                string targetDir = _opsService.CopyToSpecialFolder(SelectedItem.FullPath, folder);
+                StatusText = $"Отправлено в: {targetDir}";
+            }
+            catch (Exception ex)
+            {
+                _log.Error(ex, "Ошибка отправки {Path} в {Folder}", SelectedItem.FullPath, folder);
+                StatusText = $"Ошибка отправки: {ex.Message}";
+            }
+        }
+
+        private void CutSelectedItem()
+        {
+            if (!HasSelectedItem()) return;
+            _clipboardSourcePath = SelectedItem.FullPath;
+            _clipboardIsCut = true;
+            StatusText = $"Вырезано: {SelectedItem.Name}";
+        }
+
+        private void CopySelectedItem()
+        {
+            if (!HasSelectedItem()) return;
+            _clipboardSourcePath = SelectedItem.FullPath;
+            _clipboardIsCut = false;
+            StatusText = $"Скопировано: {SelectedItem.Name}";
+        }
+
+        private void CreateShortcutForSelectedItem()
+        {
+            if (!HasSelectedItem()) return;
+
+            try
+            {
+                string shortcutPath = _opsService.CreateShortcut(SelectedItem.FullPath, _currentValidPath);
+                Refresh();
+                StatusText = $"Создан ярлык: {Path.GetFileName(shortcutPath)}";
+            }
+            catch (Exception ex)
+            {
+                _log.Error(ex, "Ошибка создания ярлыка для {Path}", SelectedItem.FullPath);
+                StatusText = $"Ошибка создания ярлыка: {ex.Message}";
+            }
+        }
+
+        private void DeleteSelectedItem()
+        {
+            if (!HasSelectedItem()) return;
+
+            string path = SelectedItem.FullPath;
+            string name = SelectedItem.Name;
+
+            try
+            {
+                _opsService.MoveToRecycleBin(path);
+                Refresh();
+                StatusText = $"Перемещено в корзину: {name}";
+            }
+            catch (OperationCanceledException)
+            {
+                StatusText = "Удаление отменено";
+            }
+            catch (Exception ex)
+            {
+                _log.Error(ex, "Ошибка перемещения в корзину {Path}", path);
+                StatusText = $"Ошибка удаления: {ex.Message}";
+            }
+        }
+
+        private void RenameSelectedItem()
+        {
+            if (!HasSelectedItem()) return;
+            RequestBeginEditItem?.Invoke(SelectedItem);
+        }
+
+        private void ShowSelectedItemProperties()
+        {
+            if (!HasSelectedItem()) return;
+
+            try
+            {
+                if (SelectedItem.IsDirectory)
+                {
+                    var props = _opsService.GetDirectoryProperties(SelectedItem.FullPath);
+                    string message =
+                        $"Путь: {props.FullPath}\n" +
+                        $"Создана: {props.CreationTime:dd.MM.yyyy HH:mm}\n" +
+                        $"Изменена: {props.LastWriteTime:dd.MM.yyyy HH:mm}\n" +
+                        $"Папок: {props.FolderCount}, файлов: {props.FileCount}\n" +
+                        $"Размер файлов: {FormatFileSize(props.TotalFilesSizeBytes)}";
+
+                    System.Windows.MessageBox.Show(message, "Свойства папки",
+                        System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+                }
+                else
+                {
+                    var info = _opsService.GetFileProperties(SelectedItem.FullPath);
+                    string message =
+                        $"Имя: {info.Name}\n" +
+                        $"Путь: {info.FullPath}\n" +
+                        $"Размер: {FormatFileSize(info.SizeBytes)} ({info.SizeBytes:N0} Б)\n" +
+                        $"Создан: {info.CreationTime:dd.MM.yyyy HH:mm}\n" +
+                        $"Изменён: {info.LastWriteTime:dd.MM.yyyy HH:mm}\n" +
+                        $"Атрибуты: {info.Attributes}";
+
+                    System.Windows.MessageBox.Show(message, "Свойства файла",
+                        System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                _log.Error(ex, "Ошибка получения свойств {Path}", SelectedItem.FullPath);
+                StatusText = $"Ошибка свойств: {ex.Message}";
+            }
+        }
+
+        private bool CanPaste() =>
+            !string.IsNullOrWhiteSpace(_clipboardSourcePath) &&
+            (File.Exists(_clipboardSourcePath) || Directory.Exists(_clipboardSourcePath));
+
+        private void PasteItem()
+        {
+            if (!CanPaste()) return;
+
+            string source = _clipboardSourcePath;
+            bool isCut = _clipboardIsCut;
+            string name = Path.GetFileName(source);
+
+            try
+            {
+                _opsService.PasteItem(source, _currentValidPath, isCut);
+
+                if (isCut)
+                {
+                    _clipboardSourcePath = null;
+                    _clipboardIsCut = false;
+                }
+
+                Refresh();
+                StatusText = isCut ? $"Перемещено: {name}" : $"Скопировано: {name}";
+            }
+            catch (Exception ex)
+            {
+                _log.Error(ex, "Ошибка вставки {Source} в {Target}", source, _currentValidPath);
+                StatusText = $"Ошибка вставки: {ex.Message}";
             }
         }
     }
