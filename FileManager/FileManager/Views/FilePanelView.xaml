@@ -271,6 +271,10 @@
                               Command="{Binding RefreshCommand}"
                               Visibility="{Binding IsItemContextMenu, Converter={StaticResource InverseBoolToVis}}"/>
 
+                    <MenuItem Header="Вставить"
+                              Command="{Binding PasteCommand}"
+                              Visibility="{Binding IsItemContextMenu, Converter={StaticResource InverseBoolToVis}}"/>
+
                     <MenuItem Header="Создать"
                               Visibility="{Binding IsItemContextMenu, Converter={StaticResource InverseBoolToVis}}">
                         <MenuItem Header="Папку" Command="{Binding CreateFolderCommand}"/>
