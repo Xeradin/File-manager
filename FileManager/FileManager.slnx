@@ -8,6 +8,9 @@
     <Project Path="../../../../Пользовательские библиотеки csharp/EventLogPanel/EventLogPanel/EventLogPanel.csproj" Id="636bbd9f-7a8c-4a25-8db9-6f3dccf951e4" />
     <Project Path="../../../../Пользовательские библиотеки csharp/MVVM.Core/MVVM.Core/MVVM.Core.csproj" Id="611cd5fa-7a34-414f-a7a2-8a98a92bd543" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="FileManager.Tests/FileManager.Tests.csproj" Id="533c5015-4914-44dc-b964-5892101e8526" />
+  </Folder>
   <Project Path="FileManager/FileManager.csproj" Id="02fa27b9-4346-4934-bcbc-2add8d20e5f4">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
