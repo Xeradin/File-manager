@@ -6,30 +6,81 @@ using System.IO.Compression;
 
 namespace FileManager.Models
 {
+    /// <summary>
+    /// Содержит сводную информацию о каталоге и вложенных в него элементах.
+    /// </summary>
     public class DirectoryPropertiesInfo
     {
+        /// <summary>
+        /// Возвращает или задаёт полный путь к каталогу.
+        /// </summary>
         public string FullPath { get; set; }
+        /// <summary>
+        /// Возвращает или задаёт дату и время создания каталога.
+        /// </summary>
         public DateTime CreationTime { get; set; }
+        /// <summary>
+        /// Возвращает или задаёт дату и время последнего изменения каталога.
+        /// </summary>
         public DateTime LastWriteTime { get; set; }
+        /// <summary>
+        /// Возвращает или задаёт количество подкаталогов верхнего уровня.
+        /// </summary>
         public int FolderCount { get; set; }
+        /// <summary>
+        /// Возвращает или задаёт количество файлов верхнего уровня.
+        /// </summary>
         public int FileCount { get; set; }
+        /// <summary>
+        /// Возвращает или задаёт суммарный размер файлов верхнего уровня в байтах.
+        /// </summary>
         public long TotalFilesSizeBytes { get; set; }
     }
 
+    /// <summary>
+    /// Содержит метаданные и атрибуты конкретного файла.
+    /// </summary>
     public class FilePropertiesInfo
     {
+        /// <summary>
+        /// Возвращает или задаёт имя файла с расширением.
+        /// </summary>
         public string Name { get; set; }
+        /// <summary>
+        /// Возвращает или задаёт полный путь к файлу.
+        /// </summary>
         public string FullPath { get; set; }
+        /// <summary>
+        /// Возвращает или задаёт размер файла в байтах.
+        /// </summary>
         public long SizeBytes { get; set; }
+        /// <summary>
+        /// Возвращает или задаёт дату и время создания файла.
+        /// </summary>
         public DateTime CreationTime { get; set; }
+        /// <summary>
+        /// Возвращает или задаёт дату и время последнего изменения файла.
+        /// </summary>
         public DateTime LastWriteTime { get; set; }
+        /// <summary>
+        /// Возвращает или задаёт атрибуты файловой системы для файла.
+        /// </summary>
         public FileAttributes Attributes { get; set; }
     }
 
+    /// <summary>
+    /// Предоставляет операции работы с файловой системой и системными диалогами Windows.
+    /// </summary>
     public class FileSystemOperationsService
     {
         private static readonly ILogger _log = Log.ForContext<FileSystemOperationsService>();
 
+        /// <summary>
+        /// Создаёт новый каталог с уникальным именем в указанной родительской директории.
+        /// </summary>
+        /// <param name="parentDirectory">Путь к родительскому каталогу, в котором создаётся папка.</param>
+        /// <param name="baseName">Базовое имя создаваемой папки (при совпадении добавляется суффикс вида <c>(2)</c>).</param>
+        /// <returns>Полный путь к созданному каталогу.</returns>
         public string CreateFolder(string parentDirectory, string baseName = "Новая папка")
         {
             string targetPath = GetUniquePath(parentDirectory, baseName, isFile: false);
@@ -38,6 +89,13 @@ namespace FileManager.Models
             return targetPath;
         }
 
+        /// <summary>
+        /// Создаёт новый пустой текстовый файл с уникальным именем в указанном каталоге.
+        /// </summary>
+        /// <param name="parentDirectory">Путь к каталогу, в котором создаётся файл.</param>
+        /// <param name="baseName">Базовое имя файла без расширения.</param>
+        /// <param name="extension">Расширение файла, включая ведущую точку (например, <c>.txt</c>).</param>
+        /// <returns>Полный путь к созданному файлу.</returns>
         public string CreateTextFile(string parentDirectory, string baseName = "Новый текстовый документ", string extension = ".txt")
         {
             string targetPath = GetUniquePath(parentDirectory, baseName, isFile: true, extension: extension);
@@ -46,6 +104,12 @@ namespace FileManager.Models
             return targetPath;
         }
 
+        /// <summary>
+        /// Получает свойства указанного каталога и статистику по вложенным в него элементам верхнего уровня.
+        /// </summary>
+        /// <param name="directoryPath">Путь к анализируемому каталогу.</param>
+        /// <returns>Объект <see cref="DirectoryPropertiesInfo"/> со свойствами каталога.</returns>
+        /// <exception cref="DirectoryNotFoundException">Выбрасывается, если каталог по пути <paramref name="directoryPath"/> не существует.</exception>
         public DirectoryPropertiesInfo GetDirectoryProperties(string directoryPath)
         {
             var dirInfo = new DirectoryInfo(directoryPath);
@@ -83,6 +147,12 @@ namespace FileManager.Models
             };
         }
 
+        /// <summary>
+        /// Получает метаданные и атрибуты указанного файла.
+        /// </summary>
+        /// <param name="filePath">Путь к файлу.</param>
+        /// <returns>Объект <see cref="FilePropertiesInfo"/> со сведениями о файле.</returns>
+        /// <exception cref="FileNotFoundException">Выбрасывается, если файл по пути <paramref name="filePath"/> не найден.</exception>
         public FilePropertiesInfo GetFileProperties(string filePath)
         {
             var fileInfo = new FileInfo(filePath);
@@ -100,6 +170,13 @@ namespace FileManager.Models
             };
         }
 
+        /// <summary>
+        /// Упаковывает указанный файл или каталог в ZIP-архив с уникальным именем в родительской директории.
+        /// </summary>
+        /// <param name="sourcePath">Путь к исходному файлу или каталогу.</param>
+        /// <param name="fallbackDirectory">Резервный каталог, используемый при невозможности определить родительскую папку из <paramref name="sourcePath"/>.</param>
+        /// <returns>Полный путь к созданному <c>.zip</c>-архиву.</returns>
+        /// <exception cref="FileNotFoundException">Выбрасывается, если элемент по пути <paramref name="sourcePath"/> не существует.</exception>
         public string ArchiveItem(string sourcePath, string fallbackDirectory)
         {
             bool isDirectory = Directory.Exists(sourcePath);
@@ -145,6 +222,13 @@ namespace FileManager.Models
             return zipPath;
         }
 
+        /// <summary>
+        /// Копирует файл или каталог в указанную системную папку пользователя.
+        /// </summary>
+        /// <param name="sourcePath">Путь к копируемому файлу или каталогу.</param>
+        /// <param name="folder">Целевая системная папка (например, <see cref="Environment.SpecialFolder.Desktop"/>).</param>
+        /// <returns>Полный путь к каталогу назначения.</returns>
+        /// <exception cref="FileNotFoundException">Выбрасывается, если элемент по пути <paramref name="sourcePath"/> не найден.</exception>
         public string CopyToSpecialFolder(string sourcePath, Environment.SpecialFolder folder)
         {
             string targetDir = Environment.GetFolderPath(folder);
@@ -168,6 +252,13 @@ namespace FileManager.Models
             return targetDir;
         }
 
+        /// <summary>
+        /// Создаёт интернет-ярлык (<c>.url</c>) на указанный файл или каталог в родительской директории.
+        /// </summary>
+        /// <param name="targetPath">Путь к целевому файлу или каталогу.</param>
+        /// <param name="fallbackDirectory">Резервный каталог, используемый если родительский путь из <paramref name="targetPath"/> не определён.</param>
+        /// <returns>Полный путь к созданному файлу ярлыка.</returns>
+        /// <exception cref="FileNotFoundException">Выбрасывается, если целевой элемент по пути <paramref name="targetPath"/> не существует.</exception>
         public string CreateShortcut(string targetPath, string fallbackDirectory)
         {
             if (!File.Exists(targetPath) && !Directory.Exists(targetPath))
@@ -187,6 +278,10 @@ namespace FileManager.Models
             return shortcutPath;
         }
 
+        /// <summary>
+        /// Перемещает указанный файл или каталог в Корзину Windows с отображением системных диалогов.
+        /// </summary>
+        /// <param name="path">Путь к удаляемому файлу или каталогу.</param>
         public void MoveToRecycleBin(string path)
         {
             if (Directory.Exists(path))
@@ -209,6 +304,15 @@ namespace FileManager.Models
             }
         }
 
+        /// <summary>
+        /// Копирует или перемещает элемент из <paramref name="sourcePath"/> в каталог <paramref name="targetDirectory"/>.
+        /// </summary>
+        /// <param name="sourcePath">Путь к исходному файлу или каталогу.</param>
+        /// <param name="targetDirectory">Путь к каталогу назначения.</param>
+        /// <param name="isCut">Если задано значение <see langword="true"/>, элемент перемещается; если <see langword="false"/> — копируется.</param>
+        /// <exception cref="FileNotFoundException">Выбрасывается, если исходный элемент не существует.</exception>
+        /// <exception cref="InvalidOperationException">Выбрасывается при попытке вставить элемент в ту же папку или переместить каталог сам в себя.</exception>
+        /// <exception cref="IOException">Выбрасывается, если элемент с таким именем уже существует в каталоге назначения.</exception>
         public void PasteItem(string sourcePath, string targetDirectory, bool isCut)
         {
             if (string.IsNullOrWhiteSpace(sourcePath) || (!File.Exists(sourcePath) && !Directory.Exists(sourcePath)))
@@ -264,6 +368,11 @@ namespace FileManager.Models
             _log.Information("Операция вставки ({IsCut}): {SourcePath} -> {DestPath}", isCut ? "Move" : "Copy", sourcePath, destPath);
         }
 
+        /// <summary>
+        /// Рекурсивно копирует содержимое каталога <paramref name="sourceDir"/> в <paramref name="destinationDir"/>.
+        /// </summary>
+        /// <param name="sourceDir">Путь к исходному каталогу.</param>
+        /// <param name="destinationDir">Путь к целевому каталогу.</param>
         public static void CopyDirectoryRecursive(string sourceDir, string destinationDir)
         {
             Directory.CreateDirectory(destinationDir);
