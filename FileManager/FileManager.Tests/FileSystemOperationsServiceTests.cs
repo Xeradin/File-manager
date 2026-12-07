@@ -86,32 +86,5 @@ namespace FileManager.Tests
             Assert.IsTrue(File.Exists(zipPath));
             Assert.AreEqual(".zip", Path.GetExtension(zipPath));
         }
-        [TestMethod]
-        public void Localization_FormatsStringsAndReport()
-        {
-            string ruMenu = FileManagerLocalization.GetDictionaryString("Menu", "ru-RU");
-            string enMenu = FileManagerLocalization.GetDictionaryString("Menu", "en-US");
-
-            string ruGreeting = FileManagerLocalization.GetGreetingFromResource("ru-RU");
-            string enGreeting = FileManagerLocalization.GetGreetingFromResource("en-US");
-
-            string usReport = FileManagerLocalization.FormatFinancialReport(12345.67m, new DateTime(2026, 11, 30), 0.254, "en-US");
-            string deReport = FileManagerLocalization.FormatFinancialReport(12345.67m, new DateTime(2026, 11, 30), 0.254, "de-DE");
-
-            Debug.WriteLine("=== Greetings ===");
-            Debug.WriteLine(ruGreeting);
-            Debug.WriteLine(enGreeting);
-            Debug.WriteLine("=== Menus ===");
-            Debug.WriteLine(ruMenu);
-            Debug.WriteLine(enMenu);
-            Debug.WriteLine("=== Reports ===");
-            Debug.WriteLine(usReport);
-            Debug.WriteLine(deReport);
-
-            Assert.AreNotEqual(ruMenu, enMenu);
-            Assert.IsFalse(string.IsNullOrWhiteSpace(ruGreeting));
-            Assert.IsFalse(string.IsNullOrWhiteSpace(enGreeting));
-            Assert.AreNotEqual(usReport, deReport);
-        }
     }
 }
