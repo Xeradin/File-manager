@@ -1,5 +1,9 @@
-﻿using FileManager.Models;
+﻿using FileManager.Localization;
+using FileManager.Models;
 using FileManager.Views;
+using Microsoft.VisualBasic.FileIO;
+using MVVM.Core;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -11,9 +15,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Documents;
 using System.Windows.Input;
-using MVVM.Core;
-using Serilog;
-using Microsoft.VisualBasic.FileIO;
 
 namespace FileManager.ViewModels
 {
@@ -64,6 +65,36 @@ namespace FileManager.ViewModels
                 {
                     _isEditing = value;
                     OnPropertyChanged();
+                }
+            }
+        }
+
+        private bool _showHiddenItems = true;
+        public bool ShowHiddenItems
+        {
+            get => _showHiddenItems;
+            set
+            {
+                if (_showHiddenItems != value)
+                {
+                    _showHiddenItems = value;
+                    OnPropertyChanged();
+                    Refresh(); 
+                }
+            }
+        }
+
+        private string _defaultSortBy = "Name";
+        public string DefaultSortBy
+        {
+            get => _defaultSortBy;
+            set
+            {
+                if (_defaultSortBy != value)
+                {
+                    _defaultSortBy = value;
+                    OnPropertyChanged();
+                    ApplyDefaultSort();
                 }
             }
         }
@@ -338,7 +369,7 @@ namespace FileManager.ViewModels
                 _searchCts?.Cancel();
                 IsSearching = false;
                 CurrentItems = DIR_Items;
-                StatusText = $"Элементов: {DIR_Items.Count}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_ItemsFormat"), DIR_Items.Count);
                 return;
             }
 
@@ -377,7 +408,7 @@ namespace FileManager.ViewModels
             catch (OperationCanceledException) // Отмена поиска
             {
                 if (ReferenceEquals(_searchCts, cts))
-                    StatusText = $"Элементов: {DIR_Items.Count}";
+                    StatusText = string.Format(FileManagerLocalization.T("Status_ItemsFormat"), DIR_Items.Count);
                 IsSearching = false;
             }
             catch (Exception ex)
@@ -454,6 +485,11 @@ namespace FileManager.ViewModels
             }
         }
 
+        private static bool IsHidden(FileSystemInfo info)
+        {
+            return (info.Attributes & FileAttributes.Hidden) == FileAttributes.Hidden;
+        }
+
         public void LoadDirectory(string path)
         {
             if (string.IsNullOrEmpty(path) || !Directory.Exists(path)) return;
@@ -489,6 +525,9 @@ namespace FileManager.ViewModels
                 // Добавляем папки
                 foreach (var dir in dirInfo.GetDirectories())
                 {
+                    if (!ShowHiddenItems && IsHidden(dir))
+                        continue;
+
                     DIR_Items.Add(new FileItemViewModel
                     {
                         Name = dir.Name,
@@ -502,6 +541,9 @@ namespace FileManager.ViewModels
                 // Добавляем файлы
                 foreach (var file in dirInfo.GetFiles())
                 {
+                    if (!ShowHiddenItems && IsHidden(file))
+                        continue;
+
                     DIR_Items.Add(new FileItemViewModel
                     {
                         Name = file.Name,
@@ -515,8 +557,8 @@ namespace FileManager.ViewModels
                 }
 
                 CurrentItems = DIR_Items;
-                ApplySorting();
-                StatusText = $"Элементов: {DIR_Items.Count}";
+                ApplyDefaultSort();
+                StatusText = string.Format(FileManagerLocalization.T("Status_ItemsFormat"), DIR_Items.Count);
             }
             catch (UnauthorizedAccessException)
             {
@@ -607,6 +649,36 @@ namespace FileManager.ViewModels
             return $"{len:0.##} {sizes[order]}";
         }
 
+        public void ApplyDefaultSort()
+        {
+            SortCriterion criterion;
+            switch (DefaultSortBy)
+            {
+                case "Size":
+                    criterion = SortCriterion.Size;
+                    break;
+                case "DateModified":
+                    criterion = SortCriterion.DateModified;
+                    break;
+                case "Type":
+                    criterion = SortCriterion.Type;
+                    break;
+                case "Name":
+                default:
+                    criterion = SortCriterion.Name;
+                    break;
+            }
+
+            if (CurrentSortCriterion == criterion)
+            {
+                ApplySorting();
+            }
+            else
+            {
+                CurrentSortCriterion = criterion;
+            }
+        }
+
         private void OnSetSortCriterion(object parameter)
         {
             if (parameter is SortCriterion criterion)
@@ -627,33 +699,33 @@ namespace FileManager.ViewModels
         {
             if (CurrentItems == null || CurrentItems.Count == 0) return;
 
-            IOrderedEnumerable<FileItemViewModel> ordered;
+            IEnumerable<FileItemViewModel> ordered;
 
             switch (CurrentSortCriterion)
             {
                 case SortCriterion.DateModified:
                     ordered = IsSortDescending
-                        ? CurrentItems.OrderBy(i => !i.IsDirectory).ThenByDescending(i => i.LastModified)
-                        : CurrentItems.OrderBy(i => !i.IsDirectory).ThenBy(i => i.LastModified);
+                        ? CurrentItems.OrderByDescending(i => i.LastModified)
+                        : CurrentItems.OrderBy(i => i.LastModified);
                     break;
 
                 case SortCriterion.Type:
                     ordered = IsSortDescending
-                        ? CurrentItems.OrderBy(i => !i.IsDirectory).ThenByDescending(i => i.FileExtension ?? string.Empty, StringComparer.OrdinalIgnoreCase)
-                        : CurrentItems.OrderBy(i => !i.IsDirectory).ThenBy(i => i.FileExtension ?? string.Empty, StringComparer.OrdinalIgnoreCase);
+                        ? CurrentItems.OrderByDescending(i => i.FileExtension ?? string.Empty, StringComparer.OrdinalIgnoreCase)
+                        : CurrentItems.OrderBy(i => i.FileExtension ?? string.Empty, StringComparer.OrdinalIgnoreCase);
                     break;
 
                 case SortCriterion.Size:
                     ordered = IsSortDescending
-                        ? CurrentItems.OrderBy(i => !i.IsDirectory).ThenByDescending(i => i.SizeBytes)
-                        : CurrentItems.OrderBy(i => !i.IsDirectory).ThenBy(i => i.SizeBytes);
+                        ? CurrentItems.OrderByDescending(i => i.SizeBytes)
+                        : CurrentItems.OrderBy(i => i.SizeBytes);
                     break;
 
                 case SortCriterion.Name:
                 default:
                     ordered = IsSortDescending
-                        ? CurrentItems.OrderBy(i => !i.IsDirectory).ThenByDescending(i => i.Name, StringComparer.OrdinalIgnoreCase)
-                        : CurrentItems.OrderBy(i => !i.IsDirectory).ThenBy(i => i.Name, StringComparer.OrdinalIgnoreCase);
+                        ? CurrentItems.OrderByDescending(i => i.Name, StringComparer.OrdinalIgnoreCase)
+                        : CurrentItems.OrderBy(i => i.Name, StringComparer.OrdinalIgnoreCase);
                     break;
             }
 
@@ -923,6 +995,11 @@ namespace FileManager.ViewModels
                 _log.Error(ex, "Ошибка вставки {Source} в {Target}", source, _currentValidPath);
                 StatusText = $"Ошибка вставки: {ex.Message}";
             }
+        }
+
+        public void RefreshLocalization() 
+        {
+            StatusText = string.Format(FileManagerLocalization.T("Status_ItemsFormat"), DIR_Items.Count);
         }
     }
 

@@ -16,5 +16,19 @@ namespace FileManager.ViewModels
         public long SizeBytes { get; set; }
         public string SizeDisplay { get; set; }
         public DateTime LastModified { get; set; }
+
+        private bool _isDifferentFromOtherPane;
+        public bool IsDifferentFromOtherPane
+        {
+            get => _isDifferentFromOtherPane;
+            set
+            {
+                if (_isDifferentFromOtherPane != value)
+                {
+                    _isDifferentFromOtherPane = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
     }
 }

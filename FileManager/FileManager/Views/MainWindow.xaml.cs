@@ -91,5 +91,25 @@ namespace FileManager.Views
             _eventLogWindow.Closed += (s, args) => _eventLogWindow = null;
             _eventLogWindow.Show();
         }
+
+        private void SettingsMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            var settingsWindow = new Settings
+            {
+                Owner = this
+            };
+
+            var config = _viewModel.BuildCurrentConfig();
+
+            var vm = new SettingsViewModel(config, settingsWindow);
+            settingsWindow.DataContext = vm;
+
+            if (settingsWindow.ShowDialog() == true)
+            {
+                // Применяем обновлённые настройки в MainViewModel и сохраняем на диск
+                _viewModel.ApplySettings(config);
+                _viewModel.SaveSettings();
+            }
+        }
     }
 }

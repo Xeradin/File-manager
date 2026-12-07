@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FileManager"
         xmlns:views="clr-namespace:FileManager.Views"
+        xmlns:loc="clr-namespace:FileManager.Localization"
         mc:Ignorable="d"
         Title="FileManager" Height="600" Width="1115"
         Background="{Binding BackGroundBrush}">
@@ -28,24 +29,27 @@
         </Grid.ColumnDefinitions>
 
         <Menu Grid.Row="0" Grid.ColumnSpan="2">
-            <MenuItem Header="_Файл">
-                <MenuItem Header="_Очистить"/>
+            <MenuItem Header="{Binding [Menu_File], Source={x:Static loc:FileManagerLocalization.Instance}}">
+                <MenuItem Header="{Binding [Menu_Clear], Source={x:Static loc:FileManagerLocalization.Instance}}"/>
                 <Separator/>
-                <MenuItem Header="_Выход" InputGestureText="Alt+F4"/>
+                <MenuItem Header="{Binding [Menu_Exit], Source={x:Static loc:FileManagerLocalization.Instance}}" InputGestureText="Alt+F4"/>
             </MenuItem>
-            <MenuItem Header="_Режим">
-                <MenuItem Header="_Одна панель"/>
-                <MenuItem Header="_Две панели"/>
+            <MenuItem Header="{Binding [Menu_Mode], Source={x:Static loc:FileManagerLocalization.Instance}}">
+                <MenuItem Header="{Binding [Menu_OnePanel], Source={x:Static loc:FileManagerLocalization.Instance}}"/>
+                <MenuItem Header="{Binding [Menu_TwoPanels], Source={x:Static loc:FileManagerLocalization.Instance}}"/>
             </MenuItem>
-            <MenuItem Header="_Вид">
-                <MenuItem Header="_Фон" Click="ColorSelectionMenuItem_Click"/>
+            <MenuItem Header="{Binding [Menu_View], Source={x:Static loc:FileManagerLocalization.Instance}}">
+                <MenuItem Header="{Binding [Menu_Background], Source={x:Static loc:FileManagerLocalization.Instance}}" Click="ColorSelectionMenuItem_Click"/>
             </MenuItem>
-            <MenuItem Header="_Информация">
-                <MenuItem Header="_Журнал событий" Click="EventLogMenuItem_Click"/>
+            <MenuItem Header="{Binding [Menu_Settings], Source={x:Static loc:FileManagerLocalization.Instance}}">
+                <MenuItem Header="{Binding [Menu_Settings], Source={x:Static loc:FileManagerLocalization.Instance}}" Click="SettingsMenuItem_Click"/>
             </MenuItem>
-            <MenuItem Header="_Справка">
-                <MenuItem Header="_Об авторе"/>
-                <MenuItem Header="_О программе"/>
+            <MenuItem Header="{Binding [Menu_Info], Source={x:Static loc:FileManagerLocalization.Instance}}">
+                <MenuItem Header="{Binding [Menu_EventLog], Source={x:Static loc:FileManagerLocalization.Instance}}" Click="EventLogMenuItem_Click"/>
+            </MenuItem>
+            <MenuItem Header="{Binding [Menu_Help], Source={x:Static loc:FileManagerLocalization.Instance}}">
+                <MenuItem Header="{Binding [Menu_AboutAuthor], Source={x:Static loc:FileManagerLocalization.Instance}}"/>
+                <MenuItem Header="{Binding [Menu_AboutProgram], Source={x:Static loc:FileManagerLocalization.Instance}}"/>
             </MenuItem>
         </Menu>
 

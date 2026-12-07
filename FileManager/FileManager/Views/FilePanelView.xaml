@@ -6,6 +6,7 @@
              xmlns:conv="clr-namespace:FileManager.Converters"
              xmlns:vm="clr-namespace:FileManager.ViewModels"
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:loc="clr-namespace:FileManager.Localization"
              mc:Ignorable="d" 
              d:DesignHeight="500" d:DesignWidth="550">
 
@@ -109,16 +110,20 @@
             BeginningEdit="FilesDataGrid_BeginningEdit"
             CellEditEnding="FilesDataGrid_CellEditEnding">
 
-            <!-- Обработка двойного клика для входа в папку -->
             <DataGrid.RowStyle>
                 <Style TargetType="DataGridRow">
                     <EventSetter Event="MouseDoubleClick" Handler="DataGridRow_MouseDoubleClick"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsDifferentFromOtherPane}" Value="True">
+                            <Setter Property="Background" Value="#40FFD500"/>
+                        </DataTrigger>
+                    </Style.Triggers>
                 </Style>
             </DataGrid.RowStyle>
 
             <DataGrid.Columns>
                 <!-- Имя файла/папки -->
-                <DataGridTemplateColumn Header="Имя" Width="*" IsReadOnly="False">
+                <DataGridTemplateColumn Header="{Binding [Col_Name], Source={x:Static loc:FileManagerLocalization.Instance}}" Width="*" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Name}" VerticalAlignment="Center" Padding="2,0"/>
@@ -137,7 +142,7 @@
                 <!-- Путь файла (виден только при поиске) -->
                 <DataGridTextColumn x:Name="PathColumn" 
                                     IsReadOnly="True"
-                                    Header="Путь"
+                                    Header="{Binding [Col_Path], Source={x:Static loc:FileManagerLocalization.Instance}}"
                                     Binding="{Binding FullPath}"
                                     Width="190"
                                     Visibility="Collapsed">
@@ -150,19 +155,19 @@
                 </DataGridTextColumn>
 
                 <!-- Дата изменения -->
-                <DataGridTextColumn Header="Дата изменения"
+                <DataGridTextColumn Header="{Binding [Col_DateModified], Source={x:Static loc:FileManagerLocalization.Instance}}"
                                     IsReadOnly="True"
                                     Binding="{Binding LastModified, StringFormat={}{0:dd.MM.yyyy HH:mm}}" 
                                     Width="105" />
 
                 <!-- Расширение -->
-                <DataGridTextColumn Header="Тип"
+                <DataGridTextColumn Header="{Binding [Col_Type], Source={x:Static loc:FileManagerLocalization.Instance}}"
                                     IsReadOnly="True"
                                     Binding="{Binding FileExtension}" 
                                     Width="40" />
 
                 <!-- Размер -->
-                <DataGridTextColumn Header="Размер"
+                <DataGridTextColumn Header="{Binding [Col_Size], Source={x:Static loc:FileManagerLocalization.Instance}}"
                                     IsReadOnly="True"
                                     Binding="{Binding SizeDisplay}" 
                                     Width="65" />

@@ -1,6 +1,8 @@
-﻿using FileManager.Models;
+﻿using FileManager.Localization;
+using FileManager.Models;
 using FileManager.Properties;
 using FileManager.Views;
+using MVVM.Core;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,14 +11,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Windows.Media;
-using MVVM.Core;
 
 namespace FileManager.ViewModels
 {
     public class MainViewModel : ViewModelBase
     {
         private readonly SettingsManager _settingsManager = new SettingsManager();
-
+        private SettingsConfig _loadedConfig = new SettingsConfig();
         private byte _red = 255;
 
         public byte Red
@@ -81,6 +82,117 @@ namespace FileManager.ViewModels
             BackGroundBrush = new SolidColorBrush(Color.FromRgb(Red, Green, Blue));
         }
 
+        private string _selectedLanguage = "ru-RU";
+        public string SelectedLanguage
+        {
+            get => _selectedLanguage;
+            set
+            {
+                if (_selectedLanguage != value)
+                {
+                    _selectedLanguage = value;
+                    FileManagerLocalization.Instance.SetCulture(SelectedLanguage);
+                    RefreshHotkeysLocalization();
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private string _defaultSortBy = "Name";
+        public string DefaultSortBy
+        {
+            get => _defaultSortBy;
+            set
+            {
+                if (_defaultSortBy != value)
+                {
+                    _defaultSortBy = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private bool _showHiddenItems = true;
+        public bool ShowHiddenItems
+        {
+            get => _showHiddenItems;
+            set
+            {
+                if (_showHiddenItems != value)
+                {
+                    _showHiddenItems = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private bool _rememberLastPath = true;
+        public bool RememberLastPath
+        {
+            get => _rememberLastPath;
+            set
+            {
+                if (_rememberLastPath != value)
+                {
+                    _rememberLastPath = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private string _activePaneSide = "Left";
+        public string ActivePaneSide
+        {
+            get => _activePaneSide;
+            set
+            {
+                if (_activePaneSide != value)
+                {
+                    _activePaneSide = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private bool _compareDirectoriesHighlightDiffs;
+        public bool CompareDirectoriesHighlightDiffs
+        {
+            get => _compareDirectoriesHighlightDiffs;
+            set
+            {
+                if (_compareDirectoriesHighlightDiffs != value)
+                {
+                    _compareDirectoriesHighlightDiffs = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private bool _syncFolderNavigation;
+        public bool SyncFolderNavigation
+        {
+            get => _syncFolderNavigation;
+            set
+            {
+                if (_syncFolderNavigation != value)
+                {
+                    _syncFolderNavigation = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private List<HotkeyItem> _hotkeys = SettingsConfig.CreateDefaultHotkeys();
+        public List<HotkeyItem> Hotkeys
+        {
+            get => _hotkeys;
+            set
+            {
+                _hotkeys = value ?? SettingsConfig.CreateDefaultHotkeys();
+                OnPropertyChanged();
+            }
+        }
+
         private bool _isDualPanelMode = true;
 
         public bool IsDualPanelMode
@@ -110,39 +222,165 @@ namespace FileManager.ViewModels
             // Инициализация команд
             TogglePanelModeCommand = new RelayCommand(() => IsDualPanelMode = !IsDualPanelMode);
 
+            LeftPanel.PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(FilePanelViewModel.FilePath) &&
+                    SyncFolderNavigation && IsDualPanelMode &&
+                    RightPanel.FilePath != LeftPanel.FilePath)
+                {
+                    RightPanel.LoadDirectory(LeftPanel.FilePath);
+                }
+
+                if (e.PropertyName == nameof(FilePanelViewModel.CurrentItems) ||
+                    e.PropertyName == nameof(FilePanelViewModel.FilePath))
+                {
+                    UpdateDirectoryComparison();
+                }
+            };
+
+            RightPanel.PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(FilePanelViewModel.FilePath) &&
+                    SyncFolderNavigation && IsDualPanelMode &&
+                    LeftPanel.FilePath != RightPanel.FilePath)
+                {
+                    LeftPanel.LoadDirectory(RightPanel.FilePath);
+                }
+
+                if (e.PropertyName == nameof(FilePanelViewModel.CurrentItems) ||
+                    e.PropertyName == nameof(FilePanelViewModel.FilePath))
+                {
+                    UpdateDirectoryComparison();
+                }
+            };
             // Загружаем настройки при создании ViewModel
             // LoadSettings();
         }
 
-        public void LoadSettings()
+        public void UpdateDirectoryComparison()
         {
-            SettingsConfig config = _settingsManager.LoadSettings();
+            var leftItems = LeftPanel?.CurrentItems?.ToList() ?? new List<FileItemViewModel>();
+            var rightItems = RightPanel?.CurrentItems?.ToList() ?? new List<FileItemViewModel>();
 
-            LeftPanel.Initialize(config.LeftFilePath);
+            if (!CompareDirectoriesHighlightDiffs || !IsDualPanelMode)
+            {
+                foreach (var item in leftItems) item.IsDifferentFromOtherPane = false;
+                foreach (var item in rightItems) item.IsDifferentFromOtherPane = false;
+                return;
+            }
 
-            RightPanel.Initialize(config.RightFilePath);
+            var rightByName = rightItems
+                .GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+
+            var leftByName = leftItems
+                .GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+
+            foreach (var left in leftItems)
+            {
+                if (!rightByName.TryGetValue(left.Name, out var right))
+                {
+                    left.IsDifferentFromOtherPane = true;
+                }
+                else
+                {
+                    left.IsDifferentFromOtherPane = !left.IsDirectory &&
+                        (left.SizeBytes != right.SizeBytes || left.LastModified != right.LastModified);
+                }
+            }
+
+            foreach (var right in rightItems)
+            {
+                if (!leftByName.TryGetValue(right.Name, out var left))
+                {
+                    right.IsDifferentFromOtherPane = true;
+                }
+                else
+                {
+                    right.IsDifferentFromOtherPane = !right.IsDirectory &&
+                        (left.SizeBytes != right.SizeBytes || left.LastModified != right.LastModified);
+                }
+            }
+        }
+
+        public SettingsConfig BuildCurrentConfig()
+        {
+            return new SettingsConfig
+            {
+                LeftFilePath = RememberLastPath ? LeftPanel.CurrentValidPath : _loadedConfig.LeftFilePath,
+                RightFilePath = RememberLastPath ? RightPanel.CurrentValidPath : _loadedConfig.RightFilePath,
+                IsDualPanelMode = IsDualPanelMode,
+                BgRed = Red,
+                BgGreen = Green,
+                BgBlue = Blue,
+                SelectedLanguage = SelectedLanguage,
+                DefaultSortBy = DefaultSortBy,
+                ShowHiddenItems = ShowHiddenItems,
+                RememberLastPath = RememberLastPath,
+                ActivePaneSide = ActivePaneSide,
+                CompareDirectoriesHighlightDiffs = CompareDirectoriesHighlightDiffs,
+                SyncFolderNavigation = SyncFolderNavigation,
+                Hotkeys = Hotkeys?.Select(h => h.Clone()).ToList() ?? SettingsConfig.CreateDefaultHotkeys()
+            };
+        }
+
+        public void ApplySettings(SettingsConfig config)
+        {
+            if (config == null) return;
 
             IsDualPanelMode = config.IsDualPanelMode;
-
             Red = config.BgRed;
             Green = config.BgGreen;
             Blue = config.BgBlue;
+
+            SelectedLanguage = config.SelectedLanguage ?? "ru-RU";
+            FileManagerLocalization.Instance.SetCulture(SelectedLanguage);
+            DefaultSortBy = config.DefaultSortBy ?? "Name";
+            ShowHiddenItems = config.ShowHiddenItems;
+            RememberLastPath = config.RememberLastPath;
+            ActivePaneSide = config.ActivePaneSide ?? "Left";
+            CompareDirectoriesHighlightDiffs = config.CompareDirectoriesHighlightDiffs;
+            SyncFolderNavigation = config.SyncFolderNavigation;
+            Hotkeys = (config.Hotkeys != null && config.Hotkeys.Count > 0)
+                ? config.Hotkeys.Select(h => h.Clone()).ToList()
+                : SettingsConfig.CreateDefaultHotkeys();
+
+            LeftPanel.ShowHiddenItems = ShowHiddenItems;
+            RightPanel.ShowHiddenItems = ShowHiddenItems;
+
+            LeftPanel.DefaultSortBy = DefaultSortBy;
+            RightPanel.DefaultSortBy = DefaultSortBy;
+
+            LeftPanel.Initialize(config.LeftFilePath);
+            RightPanel.Initialize(config.RightFilePath);
+
+            LeftPanel.RefreshLocalization();
+            RightPanel.RefreshLocalization();
+
+            RefreshHotkeysLocalization();
+            UpdateDirectoryComparison();
         }
 
-        public void SaveSettings()
+        public new void LoadSettings()
         {
-            SettingsConfig config = new SettingsConfig
+            _loadedConfig = _settingsManager.LoadSettings() ?? new SettingsConfig();
+            ApplySettings(_loadedConfig);
+        }
+
+        public new void SaveSettings()
+        {
+            _settingsManager.SaveSettings(BuildCurrentConfig());
+        }
+
+        public void RefreshHotkeysLocalization()
+        {
+            if (Hotkeys == null) return;
+
+            foreach (var hotkey in Hotkeys)
             {
-                LeftFilePath = LeftPanel.CurrentValidPath,
-                RightFilePath = RightPanel.CurrentValidPath,
-                IsDualPanelMode = IsDualPanelMode,
-
-                BgRed = Red,
-                BgGreen = Green,
-                BgBlue = Blue
-            };
-
-            _settingsManager.SaveSettings(config);
+                hotkey?.RefreshLocalization();
+            }
         }
     }
 }
