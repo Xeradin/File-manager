@@ -8,7 +8,8 @@
         xmlns:loc="clr-namespace:FileManager.Localization"
         mc:Ignorable="d"
         Title="FileManager" Height="600" Width="1115"
-        Background="{Binding BackGroundBrush}">
+        Background="{Binding BackGroundBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>

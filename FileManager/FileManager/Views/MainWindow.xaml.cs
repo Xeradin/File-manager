@@ -111,5 +111,43 @@ namespace FileManager.Views
                 _viewModel.SaveSettings();
             }
         }
+
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            var vm = DataContext as MainViewModel;
+            if (vm == null)
+                return;
+
+            if (Keyboard.FocusedElement is TextBox)
+                return;
+
+            var focusedPanel = GetPanelWithKeyboardFocus(vm);
+            if (focusedPanel != null && focusedPanel.IsEditing)
+                return;
+
+            string gestureText;
+            if (KeyGestureFormatter.TryFormatKeyDown(e, out gestureText) &&
+                !string.IsNullOrEmpty(gestureText) &&
+                vm.TryExecuteHotkey(gestureText, focusedPanel))
+            {
+                e.Handled = true;
+            }
+        }
+
+
+        private FilePanelViewModel GetPanelWithKeyboardFocus(MainViewModel vm)
+        {
+            if (LeftPanel != null && LeftPanel.IsKeyboardFocusWithin)
+                return vm.LeftPanel;
+
+            if (RightPanel != null && RightPanel.IsKeyboardFocusWithin)
+                return vm.RightPanel;
+
+            return string.Equals(vm.ActivePaneSide, "Right", StringComparison.OrdinalIgnoreCase)
+                ? vm.RightPanel
+                : vm.LeftPanel;
+        }
+
+
     }
 }

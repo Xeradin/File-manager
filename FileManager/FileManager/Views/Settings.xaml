@@ -251,9 +251,22 @@
                                                     Binding="{Binding ActionName}"
                                                     IsReadOnly="True"
                                                     Width="*"/>
-                                <DataGridTextColumn Header="{Binding [Settings_Combination], Source={x:Static loc:FileManagerLocalization.Instance}}"
-                                                    Binding="{Binding Gesture, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                    Width="170"/>
+                                <DataGridTemplateColumn Header="{Binding [Settings_Combination], Source={x:Static loc:FileManagerLocalization.Instance}}"
+                                                    Width="170">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Text="{Binding Gesture, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                 IsReadOnly="True"
+                                                 IsReadOnlyCaretVisible="False"
+                                                 Cursor="Hand"
+                                                 BorderThickness="0"
+                                                 Background="Transparent"
+                                                 VerticalContentAlignment="Center"
+                                                 Padding="4,0"
+                                                 PreviewKeyDown="HotkeyGestureTextBox_PreviewKeyDown" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Border>

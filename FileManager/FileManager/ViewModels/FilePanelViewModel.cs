@@ -13,6 +13,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Documents;
 using System.Windows.Input;
 
@@ -101,8 +102,13 @@ namespace FileManager.ViewModels
 
         public event Action<FileItemViewModel> RequestBeginEditItem;
 
-        private string _clipboardSourcePath;
-        private bool _clipboardIsCut;
+        private ClipboardService _clipboard = new ClipboardService();
+
+        public void SetSharedClipboard(ClipboardService clipboard)
+        {
+            _clipboard = clipboard ?? new ClipboardService();
+        }
+
 
         private readonly FileSystemOperationsService _opsService = new FileSystemOperationsService();
 
@@ -621,7 +627,7 @@ namespace FileManager.ViewModels
             }
         }
 
-        private void Refresh()
+        public void Refresh()
         {
             if (ValidationService.IsValidPathFormat(FilePath) && Directory.Exists(FilePath))
             {
@@ -864,16 +870,14 @@ namespace FileManager.ViewModels
         private void CutSelectedItem()
         {
             if (!HasSelectedItem()) return;
-            _clipboardSourcePath = SelectedItem.FullPath;
-            _clipboardIsCut = true;
+            _clipboard.SetCut(SelectedItem.FullPath);
             StatusText = $"Вырезано: {SelectedItem.Name}";
         }
 
         private void CopySelectedItem()
         {
             if (!HasSelectedItem()) return;
-            _clipboardSourcePath = SelectedItem.FullPath;
-            _clipboardIsCut = false;
+            _clipboard.SetCopy(SelectedItem.FullPath);
             StatusText = $"Скопировано: {SelectedItem.Name}";
         }
 
@@ -965,16 +969,14 @@ namespace FileManager.ViewModels
             }
         }
 
-        private bool CanPaste() =>
-            !string.IsNullOrWhiteSpace(_clipboardSourcePath) &&
-            (File.Exists(_clipboardSourcePath) || Directory.Exists(_clipboardSourcePath));
+        private bool CanPaste() => _clipboard != null && _clipboard.CanPaste;
 
         private void PasteItem()
         {
             if (!CanPaste()) return;
 
-            string source = _clipboardSourcePath;
-            bool isCut = _clipboardIsCut;
+            string source = _clipboard.SourcePath;
+            bool isCut = _clipboard.IsCut;
             string name = Path.GetFileName(source);
 
             try
@@ -983,8 +985,7 @@ namespace FileManager.ViewModels
 
                 if (isCut)
                 {
-                    _clipboardSourcePath = null;
-                    _clipboardIsCut = false;
+                    _clipboard.Clear();
                 }
 
                 Refresh();
