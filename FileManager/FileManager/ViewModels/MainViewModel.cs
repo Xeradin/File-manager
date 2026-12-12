@@ -210,6 +210,8 @@ namespace FileManager.ViewModels
 
         public bool IsRightPanelVisible => IsDualPanelMode;
 
+        public ClipboardService Clipboard { get; } = new ClipboardService();
+
         public FilePanelViewModel LeftPanel { get; } = new FilePanelViewModel();
         public FilePanelViewModel RightPanel { get; } = new FilePanelViewModel();
 
@@ -253,6 +255,9 @@ namespace FileManager.ViewModels
                     UpdateDirectoryComparison();
                 }
             };
+
+            LeftPanel.SetSharedClipboard(Clipboard);
+            RightPanel.SetSharedClipboard(Clipboard);
             // Загружаем настройки при создании ViewModel
             // LoadSettings();
         }
@@ -382,5 +387,113 @@ namespace FileManager.ViewModels
                 hotkey?.RefreshLocalization();
             }
         }
+
+        public bool TryExecuteHotkey(string gestureText, FilePanelViewModel focusedPanel)
+        {
+            if (string.IsNullOrWhiteSpace(gestureText) || Hotkeys == null)
+                return false;
+
+            var match = Hotkeys.FirstOrDefault(h =>
+                !string.IsNullOrWhiteSpace(h.Gesture) &&
+                string.Equals(h.Gesture.Trim(), gestureText.Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if (match == null || string.IsNullOrWhiteSpace(match.ActionKey))
+                return false;
+
+            bool isRightActive = string.Equals(ActivePaneSide, "Right", StringComparison.OrdinalIgnoreCase);
+            var activePaneBySetting = isRightActive ? RightPanel : LeftPanel;
+            var targetPaneBySetting = isRightActive ? LeftPanel : RightPanel;
+
+            if (match.ActionKey == "Copy" || match.ActionKey == "Paste")
+            {
+                var panelForClipboard = focusedPanel ?? activePaneBySetting;
+                return TryExecuteAction(panelForClipboard, null, match.ActionKey);
+            }
+
+            return TryExecuteAction(activePaneBySetting, targetPaneBySetting, match.ActionKey);
+        }
+
+
+        private bool TryExecuteAction(FilePanelViewModel activePanel, FilePanelViewModel targetPanel, string actionKey)
+        {
+            if (activePanel == null || string.IsNullOrWhiteSpace(actionKey))
+                return false;
+
+            switch (actionKey)
+            {
+                case "Rename":
+                    if (activePanel.RenameCommand?.CanExecute(null) == true)
+                    {
+                        activePanel.RenameCommand.Execute(null);
+                        return true;
+                    }
+                    return false;
+
+                case "Copy":
+                    if (activePanel.CopyCommand?.CanExecute(null) == true)
+                    {
+                        activePanel.CopyCommand.Execute(null);
+                        return true;
+                    }
+                    return false;
+
+                case "Paste":
+                    if (activePanel.PasteCommand?.CanExecute(null) == true)
+                    {
+                        activePanel.PasteCommand.Execute(null);
+                        return true;
+                    }
+                    return false;
+
+                case "CopyActivePath":
+                    if (activePanel != null && targetPanel != null && !string.IsNullOrWhiteSpace(activePanel.CurrentValidPath))
+                    {
+                        string pathToApply = activePanel.CurrentValidPath;
+                        targetPanel.FilePath = pathToApply;
+                        targetPanel.LoadDirectory(pathToApply);
+                        activePanel.StatusText = $"Путь скопирован в другую панель: {pathToApply}";
+                        return true;
+                    }
+                    return false;
+
+
+                case "MoveFromActivePane":
+                    return MoveSelectedItemToOtherPanel(activePanel, targetPanel);
+
+                default:
+                    return false;
+            }
+        }
+
+        private bool MoveSelectedItemToOtherPanel(FilePanelViewModel sourcePanel, FilePanelViewModel targetPanel)
+        {
+            if (sourcePanel == null || targetPanel == null)
+                return false;
+
+            if (sourcePanel.SelectedItem == null || string.IsNullOrWhiteSpace(sourcePanel.SelectedItem.FullPath))
+                return false;
+
+            if (string.IsNullOrWhiteSpace(targetPanel.CurrentValidPath))
+                return false;
+
+            string itemName = sourcePanel.SelectedItem.Name;
+
+            if (sourcePanel.CutCommand == null || !sourcePanel.CutCommand.CanExecute(null))
+                return false;
+
+            sourcePanel.CutCommand.Execute(null);
+
+            if (targetPanel.PasteCommand != null && targetPanel.PasteCommand.CanExecute(null))
+            {
+                targetPanel.PasteCommand.Execute(null);
+                sourcePanel.Refresh();
+                targetPanel.Refresh();
+                targetPanel.StatusText = $"Перемещено: {itemName}";
+                return true;
+            }
+
+            return false;
+        }
+
     }
 }
