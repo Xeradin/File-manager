@@ -4,6 +4,7 @@
     <Platform Name="x64" />
   </Configurations>
   <Folder Name="/Libraries/">
+    <Project Path="../../../../Пользовательские библиотеки csharp/AboutAuthor/AboutAuthor/AboutAuthor.csproj" Id="2826e15c-ca35-4c10-a975-346ddb2c3748" />
     <Project Path="../../../../Пользовательские библиотеки csharp/ColorSelection/ColorSelection/ColorSelection.csproj" Id="0b33f2f6-d5ee-4b9c-b772-0aa8ae3a857f" />
     <Project Path="../../../../Пользовательские библиотеки csharp/EventLogPanel/EventLogPanel/EventLogPanel.csproj" Id="636bbd9f-7a8c-4a25-8db9-6f3dccf951e4" />
     <Project Path="../../../../Пользовательские библиотеки csharp/MVVM.Core/MVVM.Core/MVVM.Core.csproj" Id="611cd5fa-7a34-414f-a7a2-8a98a92bd543" />

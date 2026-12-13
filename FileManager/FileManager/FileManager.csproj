@@ -228,6 +228,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\Пользовательские библиотеки csharp\AboutAuthor\AboutAuthor\AboutAuthor.csproj">
+      <Project>{2826e15c-ca35-4c10-a975-346ddb2c3748}</Project>
+      <Name>AboutAuthor</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\..\..\Пользовательские библиотеки csharp\ColorSelection\ColorSelection\ColorSelection.csproj">
       <Project>{0b33f2f6-d5ee-4b9c-b772-0aa8ae3a857f}</Project>
       <Name>ColorSelection</Name>
