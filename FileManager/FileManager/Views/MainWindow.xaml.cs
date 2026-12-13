@@ -46,6 +46,11 @@ namespace FileManager.Views
         {
             if (DataContext is MainViewModel mainVm)
             {
+                string targetCulture = FileManager.Localization.FileManagerLocalization.Instance.CurrentCulture?.Name
+                             ?? System.Globalization.CultureInfo.CurrentUICulture.Name;
+
+                ColorSelection.Localization.Instance.SetCulture(targetCulture);
+
                 // Передаем текущие цвета из MainViewModel в окно выбора
                 var colorViewModel = new ColorSelectionViewModel
                 {

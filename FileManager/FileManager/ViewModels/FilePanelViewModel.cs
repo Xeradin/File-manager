@@ -297,7 +297,7 @@ namespace FileManager.ViewModels
         {
             if (!ValidationService.IsValidPathFormat(FilePath))
             {
-                StatusText = "Ошибка: некорректный формат пути";
+                StatusText = FileManagerLocalization.T("Status_InvalidPathFormat");
                 _log.Warning("Некорректный формат пути: {Path}", FilePath);
                 return;
             }
@@ -309,7 +309,7 @@ namespace FileManager.ViewModels
             }
             else
             {
-                StatusText = $"Ошибка: папка '{FilePath}' не существует";
+                StatusText = string.Format(FileManagerLocalization.T("Status_FolderNotExists"), FilePath);
                 _log.Warning("Папка не существует: {Path}", FilePath);
             }
         }
@@ -390,7 +390,7 @@ namespace FileManager.ViewModels
 
             Search_Items.Clear();
             CurrentItems = Search_Items;
-            StatusText = "Поиск: инициализация...";
+            StatusText = FileManagerLocalization.T("Status_SearchInit");
 
             // Прогресс по статусу
             var statusProgress = new Progress<string>(s => StatusText = s);
@@ -409,7 +409,7 @@ namespace FileManager.ViewModels
                     RecursiveSearch(rootPath, query, counters, statusProgress, itemProgress, token);
                 }, token);
 
-                StatusText = $"Поиск завершен. Найдено совпадений: {Search_Items.Count}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_SearchCompleted"), Search_Items.Count);
             }
             catch (OperationCanceledException) // Отмена поиска
             {
@@ -419,7 +419,7 @@ namespace FileManager.ViewModels
             }
             catch (Exception ex)
             {
-                StatusText = $"Ошибка поиска: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_SearchError"), ex.Message);
                 IsSearching = false;
             }
         }
@@ -430,7 +430,7 @@ namespace FileManager.ViewModels
             counters.ScannedFolders++;
 
             if (counters.ScannedFolders % 10 == 0)
-                statusProgress.Report($"Идет поиск... Проверено папок: {counters.ScannedFolders} | Найдено совпадений: {counters.FoundItems}");
+                statusProgress.Report(string.Format(FileManagerLocalization.T("Status_SearchProgress"), counters.ScannedFolders, counters.FoundItems));
 
             var dirInfo = new DirectoryInfo(path);
 
@@ -513,7 +513,7 @@ namespace FileManager.ViewModels
 
             if (string.IsNullOrEmpty(path) || !Directory.Exists(path))
             {
-                StatusText = "Папка не существует";
+                StatusText = string.Format(FileManagerLocalization.T("Status_FolderNotExists"), path);
                 return;
             }
 
@@ -568,12 +568,12 @@ namespace FileManager.ViewModels
             }
             catch (UnauthorizedAccessException)
             {
-                StatusText = "Ошибка: Нет доступа к данной папке";
+                StatusText = FileManagerLocalization.T("Status_AccessDenied");
                 _log.Warning("Нет доступа к папке {Path}", path);
             }
             catch (Exception ex)
             {
-                StatusText = $"Ошибка: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_GeneralError"), ex.Message);
                 System.Diagnostics.Debug.WriteLine($"Ошибка доступа к папке: {ex.Message}");
             }
         }
@@ -598,12 +598,12 @@ namespace FileManager.ViewModels
                     FileName = SelectedItem.FullPath,
                     UseShellExecute = true
                 });
-                StatusText = $"Открыт файл: {SelectedItem.Name}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_FileOpened"), SelectedItem.Name);
             }
             catch (Exception ex)
             {
                 _log.Error(ex, "Ошибка открытия файла {Path}", SelectedItem.FullPath);
-                StatusText = $"Ошибка открытия файла: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_OpenFileError"), ex.Message);
             }
         }
 
@@ -622,7 +622,7 @@ namespace FileManager.ViewModels
             }
             catch (Exception ex)
             {
-                StatusText = $"Ошибка навигации: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_NavigationError"), ex.Message);
                 System.Diagnostics.Debug.WriteLine($"{ex.Message}");
             }
         }
@@ -644,7 +644,13 @@ namespace FileManager.ViewModels
         // Форматирование размера файла
         private string FormatFileSize(long bytes)
         {
-            string[] sizes = { "Б", "КБ", "МБ", "ГБ" };
+            string[] sizes =
+            {
+                FileManagerLocalization.T("Size_B"),
+                FileManagerLocalization.T("Size_KB"),
+                FileManagerLocalization.T("Size_MB"),
+                FileManagerLocalization.T("Size_GB")
+            };
             double len = bytes;
             int order = 0;
             while (len >= 1024 && order < sizes.Length - 1)
@@ -760,12 +766,12 @@ namespace FileManager.ViewModels
                     RequestBeginEditItem?.Invoke(createdItem);
                 }
 
-                StatusText = $"Создана папка: {Path.GetFileName(createdPath)}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_FolderCreated"), Path.GetFileName(createdPath));
             }
             catch (Exception ex)
             {
                 _log.Error(ex, "Ошибка создания папки в {Path}", _currentValidPath);
-                StatusText = $"Ошибка создания папки: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_CreateFolderError"), ex.Message);
             }
         }
 
@@ -785,12 +791,12 @@ namespace FileManager.ViewModels
                     RequestBeginEditItem?.Invoke(createdItem);
                 }
 
-                StatusText = $"Создан файл: {Path.GetFileName(createdPath)}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_FileCreated"), Path.GetFileName(createdPath));
             }
             catch (Exception ex)
             {
                 _log.Error(ex, "Ошибка создания файла в {Path}", _currentValidPath);
-                StatusText = $"Ошибка создания файла: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_CreateFileError"), ex.Message);
             }
         }
 
@@ -799,12 +805,15 @@ namespace FileManager.ViewModels
             try
             {
                 var props = _opsService.GetDirectoryProperties(_currentValidPath);
-                string message =
-                    $"Путь: {props.FullPath}\n" +
-                    $"Создана: {props.CreationTime:dd.MM.yyyy HH:mm}\n" +
-                    $"Изменена: {props.LastWriteTime:dd.MM.yyyy HH:mm}\n" +
-                    $"Папок: {props.FolderCount}, файлов: {props.FileCount}\n" +
-                    $"Размер файлов в папке: {FormatFileSize(props.TotalFilesSizeBytes)}";
+                string message = string.Format(
+                    FileManagerLocalization.T("Props_CurrentFolder"),
+                    props.FullPath,
+                    props.CreationTime.ToString("dd.MM.yyyy HH:mm"),
+                    props.LastWriteTime.ToString("dd.MM.yyyy HH:mm"),
+                    props.FolderCount,
+                    props.FileCount,
+                    FormatFileSize(props.TotalFilesSizeBytes));
+
 
                 System.Windows.MessageBox.Show(
                     message,
@@ -815,7 +824,7 @@ namespace FileManager.ViewModels
             catch (Exception ex)
             {
                 _log.Error(ex, "Ошибка получения свойств папки {Path}", _currentValidPath);
-                StatusText = $"Ошибка свойств: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_PropertiesError"), ex.Message);
             }
         }
 
@@ -830,7 +839,7 @@ namespace FileManager.ViewModels
             catch (Exception ex)
             {
                 _log.Error(ex, "Ошибка вызова 'Открыть с помощью' для {Path}", SelectedItem.FullPath);
-                StatusText = $"Ошибка: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_GeneralError"), ex.Message);
             }
         }
 
@@ -842,12 +851,12 @@ namespace FileManager.ViewModels
             {
                 string zipPath = _opsService.ArchiveItem(SelectedItem.FullPath, _currentValidPath);
                 Refresh();
-                StatusText = $"Создан архив: {Path.GetFileName(zipPath)}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_ArchiveCreated"), Path.GetFileName(zipPath));
             }
             catch (Exception ex)
             {
                 _log.Error(ex, "Ошибка архивации {Path}", SelectedItem.FullPath);
-                StatusText = $"Ошибка архивации: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_ArchiveError"), ex.Message);
             }
         }
 
@@ -858,12 +867,12 @@ namespace FileManager.ViewModels
             try
             {
                 string targetDir = _opsService.CopyToSpecialFolder(SelectedItem.FullPath, folder);
-                StatusText = $"Отправлено в: {targetDir}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_SentTo"), targetDir);
             }
             catch (Exception ex)
             {
                 _log.Error(ex, "Ошибка отправки {Path} в {Folder}", SelectedItem.FullPath, folder);
-                StatusText = $"Ошибка отправки: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_SendError"), ex.Message);
             }
         }
 
@@ -871,14 +880,14 @@ namespace FileManager.ViewModels
         {
             if (!HasSelectedItem()) return;
             _clipboard.SetCut(SelectedItem.FullPath);
-            StatusText = $"Вырезано: {SelectedItem.Name}";
+            StatusText = string.Format(FileManagerLocalization.T("Status_CutItem"), SelectedItem.Name);
         }
 
         private void CopySelectedItem()
         {
             if (!HasSelectedItem()) return;
             _clipboard.SetCopy(SelectedItem.FullPath);
-            StatusText = $"Скопировано: {SelectedItem.Name}";
+            StatusText = string.Format(FileManagerLocalization.T("Status_CopiedItem"), SelectedItem.Name);
         }
 
         private void CreateShortcutForSelectedItem()
@@ -889,12 +898,12 @@ namespace FileManager.ViewModels
             {
                 string shortcutPath = _opsService.CreateShortcut(SelectedItem.FullPath, _currentValidPath);
                 Refresh();
-                StatusText = $"Создан ярлык: {Path.GetFileName(shortcutPath)}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_ShortcutCreated"), Path.GetFileName(shortcutPath));
             }
             catch (Exception ex)
             {
                 _log.Error(ex, "Ошибка создания ярлыка для {Path}", SelectedItem.FullPath);
-                StatusText = $"Ошибка создания ярлыка: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_CreateShortcutError"), ex.Message);
             }
         }
 
@@ -909,16 +918,16 @@ namespace FileManager.ViewModels
             {
                 _opsService.MoveToRecycleBin(path);
                 Refresh();
-                StatusText = $"Перемещено в корзину: {name}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_MovedToRecycleBin"), name);
             }
             catch (OperationCanceledException)
             {
-                StatusText = "Удаление отменено";
+                StatusText = FileManagerLocalization.T("Status_DeleteCanceled");
             }
             catch (Exception ex)
             {
                 _log.Error(ex, "Ошибка перемещения в корзину {Path}", path);
-                StatusText = $"Ошибка удаления: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_DeleteError"), ex.Message);
             }
         }
 
@@ -937,12 +946,15 @@ namespace FileManager.ViewModels
                 if (SelectedItem.IsDirectory)
                 {
                     var props = _opsService.GetDirectoryProperties(SelectedItem.FullPath);
-                    string message =
-                        $"Путь: {props.FullPath}\n" +
-                        $"Создана: {props.CreationTime:dd.MM.yyyy HH:mm}\n" +
-                        $"Изменена: {props.LastWriteTime:dd.MM.yyyy HH:mm}\n" +
-                        $"Папок: {props.FolderCount}, файлов: {props.FileCount}\n" +
-                        $"Размер файлов: {FormatFileSize(props.TotalFilesSizeBytes)}";
+                    string message = string.Format(
+                        FileManagerLocalization.T("Props_SelectedFolder"),
+                        props.FullPath,
+                        props.CreationTime.ToString("dd.MM.yyyy HH:mm"),
+                        props.LastWriteTime.ToString("dd.MM.yyyy HH:mm"),
+                        props.FolderCount,
+                        props.FileCount,
+                        FormatFileSize(props.TotalFilesSizeBytes));
+
 
                     System.Windows.MessageBox.Show(message, "Свойства папки",
                         System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
@@ -950,13 +962,16 @@ namespace FileManager.ViewModels
                 else
                 {
                     var info = _opsService.GetFileProperties(SelectedItem.FullPath);
-                    string message =
-                        $"Имя: {info.Name}\n" +
-                        $"Путь: {info.FullPath}\n" +
-                        $"Размер: {FormatFileSize(info.SizeBytes)} ({info.SizeBytes:N0} Б)\n" +
-                        $"Создан: {info.CreationTime:dd.MM.yyyy HH:mm}\n" +
-                        $"Изменён: {info.LastWriteTime:dd.MM.yyyy HH:mm}\n" +
-                        $"Атрибуты: {info.Attributes}";
+                    string message = string.Format(
+                        FileManagerLocalization.T("Props_SelectedFile"),
+                        info.Name,
+                        info.FullPath,
+                        FormatFileSize(info.SizeBytes),
+                        info.SizeBytes,
+                        info.CreationTime.ToString("dd.MM.yyyy HH:mm"),
+                        info.LastWriteTime.ToString("dd.MM.yyyy HH:mm"),
+                        info.Attributes);
+
 
                     System.Windows.MessageBox.Show(message, "Свойства файла",
                         System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
@@ -989,12 +1004,14 @@ namespace FileManager.ViewModels
                 }
 
                 Refresh();
-                StatusText = isCut ? $"Перемещено: {name}" : $"Скопировано: {name}";
+                StatusText = isCut
+                    ? string.Format(FileManagerLocalization.T("Status_MovedItem"), name)
+                    : string.Format(FileManagerLocalization.T("Status_CopiedItem"), name);
             }
             catch (Exception ex)
             {
                 _log.Error(ex, "Ошибка вставки {Source} в {Target}", source, _currentValidPath);
-                StatusText = $"Ошибка вставки: {ex.Message}";
+                StatusText = string.Format(FileManagerLocalization.T("Status_PasteError"), ex.Message);
             }
         }
 

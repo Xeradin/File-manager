@@ -5,31 +5,43 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FileManager"
         xmlns:views="clr-namespace:FileManager.Views"
+        xmlns:conv="clr-namespace:FileManager.Converters"
         xmlns:loc="clr-namespace:FileManager.Localization"
         mc:Ignorable="d"
-        Title="FileManager" Height="600" Width="1115"
+        Title="FileManager"
+        Width="1115"
+        Height="600"
+        MinWidth="680"
+        MinHeight="400"
         Background="{Binding BackGroundBrush}"
         PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Window.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVis" Invert="False"/>
+    </Window.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <!-- Меню -->
             <RowDefinition Height="Auto"/>
             <!-- Инструменты -->
-            <RowDefinition Height="500"/>
-            <!-- Текущий файл -->
+            <RowDefinition Height="*"/>
+            <!-- Рабочая область панелей -->
             <RowDefinition Height="Auto"/>
-            <!-- Сочетания клавиш -->
+            <!-- Сочетания клавиш / статус -->
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="550"/>
-            <!-- Панель 1 -->
-            <ColumnDefinition Width="550"/>
-            <!-- Панель 2 -->
+            <ColumnDefinition Width="*" MinWidth="280"/>
+            <!-- Левая панель -->
+            <ColumnDefinition Width="Auto"/>
+            <!-- Разделитель панелей -->
+            <ColumnDefinition Width="*" MinWidth="280"/>
+            <!-- Правая панель -->
         </Grid.ColumnDefinitions>
 
-        <Menu Grid.Row="0" Grid.ColumnSpan="2">
+        <Menu Grid.Row="0" Grid.ColumnSpan="3">
             <MenuItem Header="{Binding [Menu_File], Source={x:Static loc:FileManagerLocalization.Instance}}">
                 <MenuItem Header="{Binding [Menu_Clear], Source={x:Static loc:FileManagerLocalization.Instance}}"/>
                 <Separator/>
@@ -54,12 +66,24 @@
             </MenuItem>
         </Menu>
 
-        <views:FilePanelView Grid.Row="2" Grid.Column="0" x:Name="LeftPanel" DataContext="{Binding LeftPanel}">
-        </views:FilePanelView>
+        <views:FilePanelView Grid.Row="2"
+                             Grid.Column="0"
+                             x:Name="LeftPanel"
+                             DataContext="{Binding LeftPanel}"/>
 
-        <views:FilePanelView Grid.Row="2" Grid.Column="1" x:Name="RightPanel" DataContext="{Binding RightPanel}">
-        </views:FilePanelView>
+        <GridSplitter Grid.Row="2"
+                      Grid.Column="1"
+                      Width="5"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Stretch"
+                      Background="#D8DCE2"
+                      ShowsPreview="True"
+                      Visibility="{Binding IsRightPanelVisible, Converter={StaticResource BoolToVis}}"/>
 
-
+        <views:FilePanelView Grid.Row="2"
+                             Grid.Column="2"
+                             x:Name="RightPanel"
+                             DataContext="{Binding RightPanel}"
+                             Visibility="{Binding DataContext.IsRightPanelVisible, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}"/>
     </Grid>
 </Window>

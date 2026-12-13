@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
         xmlns:loc="clr-namespace:FileManager.Localization"
-        Title="{Binding [Settings_Title], Source={x:Static loc:FileManagerLocalization.Instance}}"
+        Title="Settings"
         Width="760"
         Height="520"
         MinWidth="640"
@@ -224,7 +224,7 @@
                 <Grid Margin="20,4,8,4" Background="#FFFFFF">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="250"/>
                     </Grid.RowDefinitions>
 
                     <StackPanel Grid.Row="0" Margin="0,0,0,12">

@@ -232,9 +232,6 @@
   <data name="Settings_TabHotkeys" xml:space="preserve">
     <value>Hotkeys</value>
   </data>
-  <data name="Settings_Title" xml:space="preserve">
-    <value>Settings</value>
-  </data>
   <data name="Status_ItemsFormat" xml:space="preserve">
     <value>Items: {0}</value>
   </data>
@@ -281,5 +278,126 @@ copying a path (=) and moving (F5)</value>
   </data>
   <data name="Settings_HotkeysSubtitle" xml:space="preserve">
     <value>Click on the key combination field to set a new one, or reset all settings.</value>
+  </data>
+  <data name="Status_InvalidPathFormat" xml:space="preserve">
+    <value>Error: invalid path format</value>
+  </data>
+  <data name="Status_FolderNotExists" xml:space="preserve">
+    <value>Error: folder '{0}' does not exist</value>
+  </data>
+  <data name="Status_SearchInit" xml:space="preserve">
+    <value>Search: initializing...</value>
+  </data>
+  <data name="Status_SearchCompleted" xml:space="preserve">
+    <value>Search completed. Matches found: {0}</value>
+  </data>
+  <data name="Status_SearchError" xml:space="preserve">
+    <value>Search error: {0}</value>
+  </data>
+  <data name="Status_SearchProgress" xml:space="preserve">
+    <value>Searching... Folders scanned: {0} | Matches found: {1}</value>
+  </data>
+  <data name="Status_AccessDenied" xml:space="preserve">
+    <value>Error: Access to this folder is denied</value>
+  </data>
+  <data name="Status_GeneralError" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="Status_FileOpened" xml:space="preserve">
+    <value>Opened file: {0}</value>
+  </data>
+  <data name="Status_OpenFileError" xml:space="preserve">
+    <value>Error opening file: {0}</value>
+  </data>
+  <data name="Status_NavigationError" xml:space="preserve">
+    <value>Navigation error: {0}</value>
+  </data>
+  <data name="Status_FolderCreated" xml:space="preserve">
+    <value>Folder created: {0}</value>
+  </data>
+  <data name="Status_CreateFolderError" xml:space="preserve">
+    <value>Error creating folder: {0}</value>
+  </data>
+  <data name="Status_FileCreated" xml:space="preserve">
+    <value>File created: {0}</value>
+  </data>
+  <data name="Status_CreateFileError" xml:space="preserve">
+    <value>Error creating file: {0}</value>
+  </data>
+  <data name="Status_PropertiesError" xml:space="preserve">
+    <value>Properties error: {0}</value>
+  </data>
+  <data name="Status_ArchiveCreated" xml:space="preserve">
+    <value>Archive created: {0}</value>
+  </data>
+  <data name="Status_ArchiveError" xml:space="preserve">
+    <value>Archive error: {0}</value>
+  </data>
+  <data name="Status_SentTo" xml:space="preserve">
+    <value>Sent to: {0}</value>
+  </data>
+  <data name="Status_SendError" xml:space="preserve">
+    <value>Send error: {0}</value>
+  </data>
+  <data name="Status_CutItem" xml:space="preserve">
+    <value>Cut: {0}</value>
+  </data>
+  <data name="Status_CopiedItem" xml:space="preserve">
+    <value>Copied: {0}</value>
+  </data>
+  <data name="Status_ShortcutCreated" xml:space="preserve">
+    <value>Shortcut created: {0}</value>
+  </data>
+  <data name="Status_CreateShortcutError" xml:space="preserve">
+    <value>Error creating shortcut: {0}</value>
+  </data>
+  <data name="Status_MovedToRecycleBin" xml:space="preserve">
+    <value>Moved to Recycle Bin: {0}</value>
+  </data>
+  <data name="Status_DeleteCanceled" xml:space="preserve">
+    <value>Deletion canceled</value>
+  </data>
+  <data name="Status_DeleteError" xml:space="preserve">
+    <value>Delete error: {0}</value>
+  </data>
+  <data name="Status_MovedItem" xml:space="preserve">
+    <value>Moved: {0}</value>
+  </data>
+  <data name="Status_PasteError" xml:space="preserve">
+    <value>Paste error: {0}</value>
+  </data>
+  <data name="Props_CurrentFolder" xml:space="preserve">
+    <value>Path: {0}
+Created: {1}
+Modified: {2}
+Folders: {3}, files: {4}
+Files size in folder: {5}</value>
+  </data>
+  <data name="Props_SelectedFolder" xml:space="preserve">
+    <value>Path: {0}
+Created: {1}
+Modified: {2}
+Folders: {3}, files: {4}
+Files size: {5}</value>
+  </data>
+  <data name="Props_SelectedFile" xml:space="preserve">
+    <value>Name: {0}
+Path: {1}
+Size: {2} ({3:N0} B)
+Created: {4}
+Modified: {5}
+Attributes: {6}</value>
+  </data>
+  <data name="Size_B" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="Size_KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Size_MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="Size_GB" xml:space="preserve">
+    <value>GB</value>
   </data>
 </root>

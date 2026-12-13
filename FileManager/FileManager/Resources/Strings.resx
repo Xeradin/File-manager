@@ -232,9 +232,6 @@
   <data name="Settings_TabHotkeys" xml:space="preserve">
     <value>Горячие клавиши</value>
   </data>
-  <data name="Settings_Title" xml:space="preserve">
-    <value>Настройки</value>
-  </data>
   <data name="Status_ItemsFormat" xml:space="preserve">
     <value>Элементов: {0}</value>
   </data>
@@ -281,5 +278,126 @@
   </data>
   <data name="Settings_HotkeysSubtitle" xml:space="preserve">
     <value>Нажмите на поле сочетания и задайте новое или сбросьте все настройки</value>
+  </data>
+  <data name="Status_InvalidPathFormat" xml:space="preserve">
+    <value>Ошибка: некорректный формат пути</value>
+  </data>
+  <data name="Status_FolderNotExists" xml:space="preserve">
+    <value>Ошибка: папка '{0}' не существует</value>
+  </data>
+  <data name="Status_SearchInit" xml:space="preserve">
+    <value>Поиск: инициализация...</value>
+  </data>
+  <data name="Status_SearchCompleted" xml:space="preserve">
+    <value>Поиск завершен. Найдено совпадений: {0}</value>
+  </data>
+  <data name="Status_SearchError" xml:space="preserve">
+    <value>Ошибка поиска: {0}</value>
+  </data>
+  <data name="Status_SearchProgress" xml:space="preserve">
+    <value>Идет поиск... Проверено папок: {0} | Найдено совпадений: {1}</value>
+  </data>
+  <data name="Status_AccessDenied" xml:space="preserve">
+    <value>Ошибка: Нет доступа к данной папке</value>
+  </data>
+  <data name="Status_GeneralError" xml:space="preserve">
+    <value>Ошибка: {0}</value>
+  </data>
+  <data name="Status_FileOpened" xml:space="preserve">
+    <value>Открыт файл: {0}</value>
+  </data>
+  <data name="Status_OpenFileError" xml:space="preserve">
+    <value>Ошибка открытия файла: {0}</value>
+  </data>
+  <data name="Status_NavigationError" xml:space="preserve">
+    <value>Ошибка навигации: {0}</value>
+  </data>
+  <data name="Status_FolderCreated" xml:space="preserve">
+    <value>Создана папка: {0}</value>
+  </data>
+  <data name="Status_CreateFolderError" xml:space="preserve">
+    <value>Ошибка создания папки: {0}</value>
+  </data>
+  <data name="Status_FileCreated" xml:space="preserve">
+    <value>Создан файл: {0}</value>
+  </data>
+  <data name="Status_CreateFileError" xml:space="preserve">
+    <value>Ошибка создания файла: {0}</value>
+  </data>
+  <data name="Status_PropertiesError" xml:space="preserve">
+    <value>Ошибка свойств: {0}</value>
+  </data>
+  <data name="Status_ArchiveCreated" xml:space="preserve">
+    <value>Создан архив: {0}</value>
+  </data>
+  <data name="Status_ArchiveError" xml:space="preserve">
+    <value>Ошибка архивации: {0}</value>
+  </data>
+  <data name="Status_SentTo" xml:space="preserve">
+    <value>Отправлено в: {0}</value>
+  </data>
+  <data name="Status_SendError" xml:space="preserve">
+    <value>Ошибка отправки: {0}</value>
+  </data>
+  <data name="Status_CutItem" xml:space="preserve">
+    <value>Вырезано: {0}</value>
+  </data>
+  <data name="Status_CopiedItem" xml:space="preserve">
+    <value>Скопировано: {0}</value>
+  </data>
+  <data name="Status_ShortcutCreated" xml:space="preserve">
+    <value>Создан ярлык: {0}</value>
+  </data>
+  <data name="Status_CreateShortcutError" xml:space="preserve">
+    <value>Ошибка создания ярлыка: {0}</value>
+  </data>
+  <data name="Status_MovedToRecycleBin" xml:space="preserve">
+    <value>Перемещено в корзину: {0}</value>
+  </data>
+  <data name="Status_DeleteCanceled" xml:space="preserve">
+    <value>Удаление отменено</value>
+  </data>
+  <data name="Status_DeleteError" xml:space="preserve">
+    <value>Ошибка удаления: {0}</value>
+  </data>
+  <data name="Status_MovedItem" xml:space="preserve">
+    <value>Перемещено: {0}</value>
+  </data>
+  <data name="Status_PasteError" xml:space="preserve">
+    <value>Ошибка вставки: {0}</value>
+  </data>
+  <data name="Props_CurrentFolder" xml:space="preserve">
+    <value>Путь: {0}
+Создана: {1}
+Изменена: {2}
+Папок: {3}, файлов: {4}
+Размер файлов в папке: {5}</value>
+  </data>
+  <data name="Props_SelectedFolder" xml:space="preserve">
+    <value>Путь: {0}
+Создана: {1}
+Изменена: {2}
+Папок: {3}, файлов: {4}
+Размер файлов: {5}</value>
+  </data>
+  <data name="Props_SelectedFile" xml:space="preserve">
+    <value>Имя: {0}
+Путь: {1}
+Размер: {2} ({3:N0} Б)
+Создан: {4}
+Изменён: {5}
+Атрибуты: {6}</value>
+  </data>
+  <data name="Size_B" xml:space="preserve">
+    <value>Б</value>
+  </data>
+  <data name="Size_KB" xml:space="preserve">
+    <value>КБ</value>
+  </data>
+  <data name="Size_MB" xml:space="preserve">
+    <value>МБ</value>
+  </data>
+  <data name="Size_GB" xml:space="preserve">
+    <value>ГБ</value>
   </data>
 </root>
