@@ -1,0 +1,39 @@
+[OPTIONS]
+Compatibility=1.1 or later
+Compiled file=Help.chm
+Contents file=Content.hhc
+Default Window=Main
+Default topic=AboutProgram.html
+Display compile progress=No
+Full-text search=Yes
+Language=0x419 Русский (Россия)
+Title=Справка FileManager
+
+[WINDOWS]
+Main="Справка FileManager","Content.hhc",,"AboutProgram.html","AboutProgram.html",,,,,0x2520,,0x300e,,,,,,,,0
+
+
+[FILES]
+AboutProgram.html
+Interface.html
+Navigation.html
+FileOperations.html
+Search.html
+Settings.html
+Hotkeys.html
+DualPanel.html
+EventLog.html
+UserGuide.html
+Png\MainWindow.png
+Png\ItemMenu.png
+Png\FolderMenu.png
+Png\Search.png
+Png\SettingsGeneral.png
+Png\SettingsHotkeys.png
+Png\SettingsDualPanel.png
+Png\Background.png
+Png\EventLog.png
+Png\AboutAuthor.png
+
+[INFOTYPES]
+
