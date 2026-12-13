@@ -16,6 +16,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using EventLogPanel;
+using AboutAuthor;
 
 namespace FileManager.Views
 {
@@ -153,6 +154,10 @@ namespace FileManager.Views
                 : vm.LeftPanel;
         }
 
-
+        private void AboutAuthor_Click(object sender, RoutedEventArgs e)
+        {
+            var about = new AboutAuthorPanel { Owner = this };
+            about.ShowDialog();
+        }
     }
 }
