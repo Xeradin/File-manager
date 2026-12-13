@@ -61,8 +61,8 @@
                 <MenuItem Header="{Binding [Menu_EventLog], Source={x:Static loc:FileManagerLocalization.Instance}}" Click="EventLogMenuItem_Click"/>
             </MenuItem>
             <MenuItem Header="{Binding [Menu_Help], Source={x:Static loc:FileManagerLocalization.Instance}}">
-                <MenuItem Header="{Binding [Menu_AboutAuthor], Source={x:Static loc:FileManagerLocalization.Instance}}" Click="AboutAuthor_Click"/>
-                <MenuItem Header="{Binding [Menu_AboutProgram], Source={x:Static loc:FileManagerLocalization.Instance}}"/>
+                <MenuItem Header="{Binding [Menu_AboutAuthor], Source={x:Static loc:FileManagerLocalization.Instance}}" Click="AboutAuthorMenuItem_Click"/>
+                <MenuItem Header="{Binding [Menu_AboutProgram], Source={x:Static loc:FileManagerLocalization.Instance}}" Click="AboutProgramMenuItem_Click"/>
             </MenuItem>
         </Menu>
 

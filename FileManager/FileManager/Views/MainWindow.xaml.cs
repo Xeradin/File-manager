@@ -1,7 +1,10 @@
-﻿using ColorSelection;
+﻿using AboutAuthor;
+using ColorSelection;
+using EventLogPanel;
 using FileManager.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -15,8 +18,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using EventLogPanel;
-using AboutAuthor;
 
 namespace FileManager.Views
 {
@@ -25,7 +26,7 @@ namespace FileManager.Views
     /// </summary>
     public partial class MainWindow : Window
     {
-        private EventLog _eventLogWindow;
+        private EventLogPanel.EventLog _eventLogWindow;
 
         private readonly MainViewModel _viewModel;
         public MainWindow()
@@ -93,7 +94,7 @@ namespace FileManager.Views
                 return;
             }
 
-            _eventLogWindow = new EventLog(App.LogDbPath) { Owner = this };
+            _eventLogWindow = new EventLogPanel.EventLog(App.LogDbPath) { Owner = this };
             _eventLogWindow.Closed += (s, args) => _eventLogWindow = null;
             _eventLogWindow.Show();
         }
@@ -154,10 +155,25 @@ namespace FileManager.Views
                 : vm.LeftPanel;
         }
 
-        private void AboutAuthor_Click(object sender, RoutedEventArgs e)
+        private void AboutAuthorMenuItem_Click(object sender, RoutedEventArgs e)
         {
             var about = new AboutAuthorPanel { Owner = this };
             about.ShowDialog();
+        }
+
+        private void AboutProgramMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            string chmPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Help", "Help.chm");
+            if (File.Exists(chmPath))
+            {
+                Process.Start(new ProcessStartInfo(chmPath) { UseShellExecute = true });
+            }
+
+            if (!File.Exists(chmPath))
+            {
+                MessageBox.Show($"Файл справки не найден: {chmPath}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
         }
     }
 }
