@@ -232,6 +232,46 @@ namespace FileManager.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Путь: {0}
+        ///Создана: {1}
+        ///Изменена: {2}
+        ///Папок: {3}, файлов: {4}
+        ///Размер файлов в папке: {5}.
+        /// </summary>
+        internal static string Props_CurrentFolder {
+            get {
+                return ResourceManager.GetString("Props_CurrentFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Имя: {0}
+        ///Путь: {1}
+        ///Размер: {2} ({3:N0} Б)
+        ///Создан: {4}
+        ///Изменён: {5}
+        ///Атрибуты: {6}.
+        /// </summary>
+        internal static string Props_SelectedFile {
+            get {
+                return ResourceManager.GetString("Props_SelectedFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Путь: {0}
+        ///Создана: {1}
+        ///Изменена: {2}
+        ///Папок: {3}, файлов: {4}
+        ///Размер файлов: {5}.
+        /// </summary>
+        internal static string Props_SelectedFolder {
+            get {
+                return ResourceManager.GetString("Props_SelectedFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Действие.
         /// </summary>
         internal static string Settings_Action {
@@ -523,15 +563,6 @@ namespace FileManager.Resources {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Настройки.
-        /// </summary>
-        internal static string Settings_Title {
-            get {
-                return ResourceManager.GetString("Settings_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Ищет локализованную строку, похожую на Двухпанельный.
         /// </summary>
         internal static string Settings_TwoPanelMode {
@@ -541,11 +572,308 @@ namespace FileManager.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Б.
+        /// </summary>
+        internal static string Size_B {
+            get {
+                return ResourceManager.GetString("Size_B", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на ГБ.
+        /// </summary>
+        internal static string Size_GB {
+            get {
+                return ResourceManager.GetString("Size_GB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на КБ.
+        /// </summary>
+        internal static string Size_KB {
+            get {
+                return ResourceManager.GetString("Size_KB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на МБ.
+        /// </summary>
+        internal static string Size_MB {
+            get {
+                return ResourceManager.GetString("Size_MB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка: Нет доступа к данной папке.
+        /// </summary>
+        internal static string Status_AccessDenied {
+            get {
+                return ResourceManager.GetString("Status_AccessDenied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Создан архив: {0}.
+        /// </summary>
+        internal static string Status_ArchiveCreated {
+            get {
+                return ResourceManager.GetString("Status_ArchiveCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка архивации: {0}.
+        /// </summary>
+        internal static string Status_ArchiveError {
+            get {
+                return ResourceManager.GetString("Status_ArchiveError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Скопировано: {0}.
+        /// </summary>
+        internal static string Status_CopiedItem {
+            get {
+                return ResourceManager.GetString("Status_CopiedItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка создания файла: {0}.
+        /// </summary>
+        internal static string Status_CreateFileError {
+            get {
+                return ResourceManager.GetString("Status_CreateFileError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка создания папки: {0}.
+        /// </summary>
+        internal static string Status_CreateFolderError {
+            get {
+                return ResourceManager.GetString("Status_CreateFolderError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка создания ярлыка: {0}.
+        /// </summary>
+        internal static string Status_CreateShortcutError {
+            get {
+                return ResourceManager.GetString("Status_CreateShortcutError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Вырезано: {0}.
+        /// </summary>
+        internal static string Status_CutItem {
+            get {
+                return ResourceManager.GetString("Status_CutItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Удаление отменено.
+        /// </summary>
+        internal static string Status_DeleteCanceled {
+            get {
+                return ResourceManager.GetString("Status_DeleteCanceled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка удаления: {0}.
+        /// </summary>
+        internal static string Status_DeleteError {
+            get {
+                return ResourceManager.GetString("Status_DeleteError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Создан файл: {0}.
+        /// </summary>
+        internal static string Status_FileCreated {
+            get {
+                return ResourceManager.GetString("Status_FileCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Открыт файл: {0}.
+        /// </summary>
+        internal static string Status_FileOpened {
+            get {
+                return ResourceManager.GetString("Status_FileOpened", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Создана папка: {0}.
+        /// </summary>
+        internal static string Status_FolderCreated {
+            get {
+                return ResourceManager.GetString("Status_FolderCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка: папка &apos;{0}&apos; не существует.
+        /// </summary>
+        internal static string Status_FolderNotExists {
+            get {
+                return ResourceManager.GetString("Status_FolderNotExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка: {0}.
+        /// </summary>
+        internal static string Status_GeneralError {
+            get {
+                return ResourceManager.GetString("Status_GeneralError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка: некорректный формат пути.
+        /// </summary>
+        internal static string Status_InvalidPathFormat {
+            get {
+                return ResourceManager.GetString("Status_InvalidPathFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Элементов: {0}.
         /// </summary>
         internal static string Status_ItemsFormat {
             get {
                 return ResourceManager.GetString("Status_ItemsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Перемещено: {0}.
+        /// </summary>
+        internal static string Status_MovedItem {
+            get {
+                return ResourceManager.GetString("Status_MovedItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Перемещено в корзину: {0}.
+        /// </summary>
+        internal static string Status_MovedToRecycleBin {
+            get {
+                return ResourceManager.GetString("Status_MovedToRecycleBin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка навигации: {0}.
+        /// </summary>
+        internal static string Status_NavigationError {
+            get {
+                return ResourceManager.GetString("Status_NavigationError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка открытия файла: {0}.
+        /// </summary>
+        internal static string Status_OpenFileError {
+            get {
+                return ResourceManager.GetString("Status_OpenFileError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка вставки: {0}.
+        /// </summary>
+        internal static string Status_PasteError {
+            get {
+                return ResourceManager.GetString("Status_PasteError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка свойств: {0}.
+        /// </summary>
+        internal static string Status_PropertiesError {
+            get {
+                return ResourceManager.GetString("Status_PropertiesError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Поиск завершен. Найдено совпадений: {0}.
+        /// </summary>
+        internal static string Status_SearchCompleted {
+            get {
+                return ResourceManager.GetString("Status_SearchCompleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка поиска: {0}.
+        /// </summary>
+        internal static string Status_SearchError {
+            get {
+                return ResourceManager.GetString("Status_SearchError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Поиск: инициализация....
+        /// </summary>
+        internal static string Status_SearchInit {
+            get {
+                return ResourceManager.GetString("Status_SearchInit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Идет поиск... Проверено папок: {0} | Найдено совпадений: {1}.
+        /// </summary>
+        internal static string Status_SearchProgress {
+            get {
+                return ResourceManager.GetString("Status_SearchProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Ошибка отправки: {0}.
+        /// </summary>
+        internal static string Status_SendError {
+            get {
+                return ResourceManager.GetString("Status_SendError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Отправлено в: {0}.
+        /// </summary>
+        internal static string Status_SentTo {
+            get {
+                return ResourceManager.GetString("Status_SentTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Создан ярлык: {0}.
+        /// </summary>
+        internal static string Status_ShortcutCreated {
+            get {
+                return ResourceManager.GetString("Status_ShortcutCreated", resourceCulture);
             }
         }
     }

@@ -3,24 +3,68 @@
   "WorkspaceRootPath": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\resources\\strings.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\resources\\strings.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\viewmodels\\filepanelviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\viewmodels\\filepanelviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\viewmodels\\settingsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\viewmodels\\settingsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\views\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|d:\\\u0443\u0447\u0435\u0431\u0430\\\u043A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u043F\u043E\\2 \u0441\u0435\u043C\\\u043A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\filemanager\\filemanager\\models\\clipboardservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\models\\clipboardservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\localization\\filemanagerlocalization.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\localization\\filemanagerlocalization.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\views\\settings.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\views\\settings.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0B33F2F6-D5EE-4B9C-B772-0AA8AE3A857F}|..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelection.csproj|d:\\\u0443\u0447\u0435\u0431\u0430\\\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\colorselection\\colorselection\\resources\\strings.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0B33F2F6-D5EE-4B9C-B772-0AA8AE3A857F}|..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelection.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\colorselection\\colorselection\\colorselectionwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0B33F2F6-D5EE-4B9C-B772-0AA8AE3A857F}|..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelection.csproj|d:\\\u0443\u0447\u0435\u0431\u0430\\\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\colorselection\\colorselection\\localization.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\views\\settings.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\views\\settings.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0B33F2F6-D5EE-4B9C-B772-0AA8AE3A857F}|..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelection.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\colorselection\\colorselection\\colorselectionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\models\\validationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\models\\validationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\models\\settingsconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\models\\settingsconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\views\\filepanelview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\views\\filepanelview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\models\\clipboardservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\models\\clipboardservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\models\\keygestureformatter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -31,36 +75,8 @@
       "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\views\\filepanelview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\viewmodels\\settingsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\viewmodels\\settingsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\models\\settingsconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\models\\settingsconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{533C5015-4914-44DC-B964-5892101E8526}|FileManager.Tests\\FileManager.Tests.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager.tests\\filesystemoperationsservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{533C5015-4914-44DC-B964-5892101E8526}|FileManager.Tests\\FileManager.Tests.csproj|solutionrelative:filemanager.tests\\filesystemoperationsservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\views\\settings.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\views\\settings.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\resources\\strings.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
-      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\resources\\strings.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\views\\filepanelview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\views\\filepanelview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\localization\\filemanagerlocalization.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\localization\\filemanagerlocalization.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\viewmodels\\fileitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -112,16 +128,6 @@
     },
     {
       "AbsoluteMoniker": "D:0:0:{0B33F2F6-D5EE-4B9C-B772-0AA8AE3A857F}|..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelection.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\colorselection\\colorselection\\colorselectionwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0B33F2F6-D5EE-4B9C-B772-0AA8AE3A857F}|..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelection.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\colorselection\\colorselection\\colorselectionwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0B33F2F6-D5EE-4B9C-B772-0AA8AE3A857F}|..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelection.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\colorselection\\colorselection\\colorselectionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\filemanager\\models\\validationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{02FA27B9-4346-4934-BCBC-2ADD8D20E5F4}|FileManager\\FileManager.csproj|solutionrelative:filemanager\\models\\validationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -131,75 +137,18 @@
       "DocumentGroups": [
         {
           "DockedHeight": 326,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "ClipboardService.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\ClipboardService.cs",
-              "RelativeDocumentMoniker": "FileManager\\Models\\ClipboardService.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\ClipboardService.cs",
-              "RelativeToolTip": "FileManager\\Models\\ClipboardService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T12:52:15.347Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "MainViewModel.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\ViewModels\\MainViewModel.cs",
-              "RelativeDocumentMoniker": "FileManager\\ViewModels\\MainViewModel.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\ViewModels\\MainViewModel.cs",
-              "RelativeToolTip": "FileManager\\ViewModels\\MainViewModel.cs",
-              "ViewState": "AgIAANQBAAAAAAAAAAAgwOcBAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-04T10:08:38.43Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "KeyGestureFormatter.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\KeyGestureFormatter.cs",
-              "RelativeDocumentMoniker": "FileManager\\Models\\KeyGestureFormatter.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\KeyGestureFormatter.cs",
-              "RelativeToolTip": "FileManager\\Models\\KeyGestureFormatter.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T11:06:58.221Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "FilePanelView.xaml.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\FilePanelView.xaml.cs",
-              "RelativeDocumentMoniker": "FileManager\\Views\\FilePanelView.xaml.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\FilePanelView.xaml.cs",
-              "RelativeToolTip": "FileManager\\Views\\FilePanelView.xaml.cs",
-              "ViewState": "AgIAAH0AAAAAAAAAAAAAAI8AAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T17:58:34.374Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "MainWindow.xaml.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\MainWindow.xaml.cs",
-              "RelativeDocumentMoniker": "FileManager\\Views\\MainWindow.xaml.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\MainWindow.xaml.cs",
-              "RelativeToolTip": "FileManager\\Views\\MainWindow.xaml.cs",
-              "ViewState": "AgIAAG0AAAAAAAAAAAAQwIQAAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-04T10:07:39.78Z",
+              "Title": "Strings.resx",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Resources\\Strings.resx",
+              "RelativeDocumentMoniker": "FileManager\\Resources\\Strings.resx",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Resources\\Strings.resx",
+              "RelativeToolTip": "FileManager\\Resources\\Strings.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-06T19:41:31.626Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
@@ -209,9 +158,9 @@
               "Title": "FilePanelViewModel.cs",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\ViewModels\\FilePanelViewModel.cs",
               "RelativeDocumentMoniker": "FileManager\\ViewModels\\FilePanelViewModel.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\ViewModels\\FilePanelViewModel.cs",
-              "RelativeToolTip": "FileManager\\ViewModels\\FilePanelViewModel.cs",
-              "ViewState": "AgIAAKkBAAAAAAAAAAAiwHUCAAAOAAAAAAAAAA==",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\ViewModels\\FilePanelViewModel.cs*",
+              "RelativeToolTip": "FileManager\\ViewModels\\FilePanelViewModel.cs*",
+              "ViewState": "AgIAAGgCAAAAAAAAAAAAAIcCAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-31T14:29:38.613Z",
               "EditorCaption": "",
@@ -219,13 +168,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 2,
               "Title": "SettingsViewModel.cs",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\ViewModels\\SettingsViewModel.cs",
               "RelativeDocumentMoniker": "FileManager\\ViewModels\\SettingsViewModel.cs",
               "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\ViewModels\\SettingsViewModel.cs",
               "RelativeToolTip": "FileManager\\ViewModels\\SettingsViewModel.cs",
-              "ViewState": "AgIAAKgAAAAAAAAAAAAuwLAAAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAAKkAAAAAAAAAAAAQwLgAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-05T17:48:55.384Z",
               "EditorCaption": "",
@@ -233,49 +182,33 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "FileManager\\Views\\MainWindow.xaml.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\MainWindow.xaml.cs",
+              "RelativeToolTip": "FileManager\\Views\\MainWindow.xaml.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAA6wC8AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-04T10:07:39.78Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "FileManagerLocalization.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Localization\\FileManagerLocalization.cs",
+              "RelativeDocumentMoniker": "FileManager\\Localization\\FileManagerLocalization.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Localization\\FileManagerLocalization.cs",
+              "RelativeToolTip": "FileManager\\Localization\\FileManagerLocalization.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAAwCgAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T12:58:22.644Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "Settings.xaml.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\Settings.xaml.cs",
-              "RelativeDocumentMoniker": "FileManager\\Views\\Settings.xaml.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\Settings.xaml.cs",
-              "RelativeToolTip": "FileManager\\Views\\Settings.xaml.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAAwB4AAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T17:25:30.531Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "SettingsConfig.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\SettingsConfig.cs",
-              "RelativeDocumentMoniker": "FileManager\\Models\\SettingsConfig.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\SettingsConfig.cs",
-              "RelativeToolTip": "FileManager\\Models\\SettingsConfig.cs",
-              "ViewState": "AgIAAFQAAAAAAAAAAAA+wGQAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-05T13:13:22.081Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "FileSystemOperationsServiceTests.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager.Tests\\FileSystemOperationsServiceTests.cs",
-              "RelativeDocumentMoniker": "FileManager.Tests\\FileSystemOperationsServiceTests.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager.Tests\\FileSystemOperationsServiceTests.cs",
-              "RelativeToolTip": "FileManager.Tests\\FileSystemOperationsServiceTests.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFcAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T13:02:03.547Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\MainWindow.xaml",
               "RelativeDocumentMoniker": "FileManager\\Views\\MainWindow.xaml",
@@ -287,7 +220,57 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 6,
+              "Title": "Settings.xaml.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\Settings.xaml.cs",
+              "RelativeDocumentMoniker": "FileManager\\Views\\Settings.xaml.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\Settings.xaml.cs",
+              "RelativeToolTip": "FileManager\\Views\\Settings.xaml.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAB4AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T17:25:30.531Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Strings.resx",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\Resources\\Strings.resx",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\Resources\\Strings.resx",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\Resources\\Strings.resx",
+              "RelativeToolTip": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\Resources\\Strings.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-13T12:17:40.929Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ColorSelectionWindow.xaml",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml",
+              "RelativeToolTip": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-21T18:18:30.437Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Localization.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\Localization.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\Localization.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\Localization.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\Localization.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T12:21:41.722Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "Settings.xaml",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\Settings.xaml",
               "RelativeDocumentMoniker": "FileManager\\Views\\Settings.xaml",
@@ -299,7 +282,46 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ColorSelectionViewModel.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionViewModel.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionViewModel.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionViewModel.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T18:09:43.874Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 13,
+              "Title": "SettingsConfig.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\SettingsConfig.cs",
+              "RelativeDocumentMoniker": "FileManager\\Models\\SettingsConfig.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\SettingsConfig.cs",
+              "RelativeToolTip": "FileManager\\Models\\SettingsConfig.cs",
+              "ViewState": "AgIAAFUAAAAAAAAAAAAqwGQAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-05T13:13:22.081Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\ViewModels\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "FileManager\\ViewModels\\MainViewModel.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\ViewModels\\MainViewModel.cs",
+              "RelativeToolTip": "FileManager\\ViewModels\\MainViewModel.cs",
+              "ViewState": "AgIAAOcBAAAAAAAAAAAAAOcBAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-04T10:08:38.43Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
               "Title": "FilePanelView.xaml",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\FilePanelView.xaml",
               "RelativeDocumentMoniker": "FileManager\\Views\\FilePanelView.xaml",
@@ -312,31 +334,119 @@
             {
               "$type": "Document",
               "DocumentIndex": 12,
-              "Title": "Strings.resx",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Resources\\Strings.resx",
-              "RelativeDocumentMoniker": "FileManager\\Resources\\Strings.resx",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Resources\\Strings.resx",
-              "RelativeToolTip": "FileManager\\Resources\\Strings.resx",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2026-12-06T19:41:31.626Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "FileManagerLocalization.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Localization\\FileManagerLocalization.cs",
-              "RelativeDocumentMoniker": "FileManager\\Localization\\FileManagerLocalization.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Localization\\FileManagerLocalization.cs",
-              "RelativeToolTip": "FileManager\\Localization\\FileManagerLocalization.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABCAAAAAAAAAA==",
+              "Title": "ValidationService.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\ValidationService.cs",
+              "RelativeDocumentMoniker": "FileManager\\Models\\ValidationService.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\ValidationService.cs",
+              "RelativeToolTip": "FileManager\\Models\\ValidationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T12:58:22.644Z",
+              "WhenOpened": "2026-11-21T10:54:48.889Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 30,
+              "Title": "App.config",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\App.config",
+              "RelativeDocumentMoniker": "FileManager\\App.config",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\App.config",
+              "RelativeToolTip": "FileManager\\App.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-11-21T14:15:58.015Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "JsonSerializationManager.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\JsonSerializationManager.cs",
+              "RelativeDocumentMoniker": "FileManager\\Models\\JsonSerializationManager.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\JsonSerializationManager.cs",
+              "RelativeToolTip": "FileManager\\Models\\JsonSerializationManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-22T09:40:04.489Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "BoolToVisibilityConverter.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Converters\\BoolToVisibilityConverter.cs",
+              "RelativeDocumentMoniker": "FileManager\\Converters\\BoolToVisibilityConverter.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Converters\\BoolToVisibilityConverter.cs",
+              "RelativeToolTip": "FileManager\\Converters\\BoolToVisibilityConverter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T09:45:49.902Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "ColorSelectionWindow.xaml.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T18:11:19.462Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "KeyGestureFormatter.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\KeyGestureFormatter.cs",
+              "RelativeDocumentMoniker": "FileManager\\Models\\KeyGestureFormatter.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\KeyGestureFormatter.cs",
+              "RelativeToolTip": "FileManager\\Models\\KeyGestureFormatter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T11:06:58.221Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ClipboardService.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\ClipboardService.cs",
+              "RelativeDocumentMoniker": "FileManager\\Models\\ClipboardService.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\ClipboardService.cs",
+              "RelativeToolTip": "FileManager\\Models\\ClipboardService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T12:52:15.347Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "FileSystemOperationsServiceTests.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager.Tests\\FileSystemOperationsServiceTests.cs",
+              "RelativeDocumentMoniker": "FileManager.Tests\\FileSystemOperationsServiceTests.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager.Tests\\FileSystemOperationsServiceTests.cs",
+              "RelativeToolTip": "FileManager.Tests\\FileSystemOperationsServiceTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T13:02:03.547Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "FilePanelView.xaml.cs",
+              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\FilePanelView.xaml.cs",
+              "RelativeDocumentMoniker": "FileManager\\Views\\FilePanelView.xaml.cs",
+              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Views\\FilePanelView.xaml.cs",
+              "RelativeToolTip": "FileManager\\Views\\FilePanelView.xaml.cs",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAAAI8AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-24T17:58:34.374Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
               "Title": "FileItemViewModel.cs",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\ViewModels\\FileItemViewModel.cs",
               "RelativeDocumentMoniker": "FileManager\\ViewModels\\FileItemViewModel.cs",
@@ -349,7 +459,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 21,
               "Title": "RelayCommand.cs",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\MVVM.Core\\MVVM.Core\\RelayCommand.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\MVVM.Core\\MVVM.Core\\RelayCommand.cs",
@@ -362,7 +472,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 22,
               "Title": "SettingsManager.cs",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\SettingsManager.cs",
               "RelativeDocumentMoniker": "FileManager\\Models\\SettingsManager.cs",
@@ -375,7 +485,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 24,
               "Title": "ShellOpenWithHelper.cs",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\ShellOpenWithHelper.cs",
               "RelativeDocumentMoniker": "FileManager\\Models\\ShellOpenWithHelper.cs",
@@ -388,7 +498,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 23,
               "Title": "FileSystemOperationsService.cs",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\FileSystemOperationsService.cs",
               "RelativeDocumentMoniker": "FileManager\\Models\\FileSystemOperationsService.cs",
@@ -401,7 +511,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 28,
               "Title": "App.xaml.cs",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\App.xaml.cs",
               "RelativeDocumentMoniker": "FileManager\\App.xaml.cs",
@@ -414,7 +524,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 26,
               "Title": "EventLogViewModel.cs",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\EventLogPanel\\EventLogPanel\\EventLogViewModel.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\EventLogPanel\\EventLogPanel\\EventLogViewModel.cs",
@@ -427,7 +537,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 25,
               "Title": "EventLog.xaml",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\EventLogPanel\\EventLogPanel\\EventLog.xaml",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\EventLogPanel\\EventLogPanel\\EventLog.xaml",
@@ -439,7 +549,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 27,
               "Title": "EventLog.xaml.cs",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\EventLogPanel\\EventLogPanel\\EventLog.xaml.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\EventLogPanel\\EventLogPanel\\EventLog.xaml.cs",
@@ -452,7 +562,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 29,
               "Title": "App.xaml",
               "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\App.xaml",
               "RelativeDocumentMoniker": "FileManager\\App.xaml",
@@ -461,89 +571,6 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-11-21T14:16:04.754Z",
               "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "App.config",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\App.config",
-              "RelativeDocumentMoniker": "FileManager\\App.config",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\App.config",
-              "RelativeToolTip": "FileManager\\App.config",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
-              "WhenOpened": "2026-11-21T14:15:58.015Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "JsonSerializationManager.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\JsonSerializationManager.cs",
-              "RelativeDocumentMoniker": "FileManager\\Models\\JsonSerializationManager.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\JsonSerializationManager.cs",
-              "RelativeToolTip": "FileManager\\Models\\JsonSerializationManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACwAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T09:40:04.489Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "BoolToVisibilityConverter.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Converters\\BoolToVisibilityConverter.cs",
-              "RelativeDocumentMoniker": "FileManager\\Converters\\BoolToVisibilityConverter.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Converters\\BoolToVisibilityConverter.cs",
-              "RelativeToolTip": "FileManager\\Converters\\BoolToVisibilityConverter.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T09:45:49.902Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "ColorSelectionViewModel.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionViewModel.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionViewModel.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionViewModel.cs",
-              "RelativeToolTip": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionViewModel.cs",
-              "ViewState": "AgIAAEQAAAAAAAAAAAAiwEsAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-21T18:09:43.874Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "ValidationService.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\ValidationService.cs",
-              "RelativeDocumentMoniker": "FileManager\\Models\\ValidationService.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041A\u043E\u043D\u0441\u0442\u0440\u0443\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435 \u041F\u041E\\2 \u0441\u0435\u043C\\\u041A\u0443\u0440\u0441\u043E\u0432\u043E\u0439 \u043F\u0440\u043E\u0435\u043A\u0442\\FileManager\\FileManager\\Models\\ValidationService.cs",
-              "RelativeToolTip": "FileManager\\Models\\ValidationService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-21T10:54:48.889Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "ColorSelectionWindow.xaml.cs",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml.cs",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml.cs",
-              "RelativeToolTip": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-21T18:11:19.462Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "ColorSelectionWindow.xaml",
-              "DocumentMoniker": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml",
-              "RelativeDocumentMoniker": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml",
-              "ToolTip": "D:\\\u0423\u0447\u0435\u0431\u0430\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml",
-              "RelativeToolTip": "..\\..\\..\\..\\\u041F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u0441\u043A\u0438\u0435 \u0431\u0438\u0431\u043B\u0438\u043E\u0442\u0435\u043A\u0438 csharp\\ColorSelection\\ColorSelection\\ColorSelectionWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-21T18:18:30.437Z"
             }
           ]
         }
