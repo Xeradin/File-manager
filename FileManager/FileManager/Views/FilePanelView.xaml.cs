@@ -239,6 +239,40 @@ namespace FileManager.Views
             }
         }
 
+        private void FilesDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is FilePanelViewModel vm)
+            {
+                var selected = FilesDataGrid.SelectedItems
+                    .OfType<FileItemViewModel>()
+                    .ToList();
+                vm.SetSelectedItems(selected);
+            }
+        }
+
+        private void FilesDataGrid_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            var dep = e.OriginalSource as DependencyObject;
+            while (dep != null && !(dep is DataGridRow))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+
+            if (dep is DataGridRow row && row.IsSelected && FilesDataGrid.SelectedItems.Count > 1)
+            {
+                // Не даём DataGrid сбросить множественное выделение при ПКМ по уже выделенной строке
+                e.Handled = true;
+                FilesDataGrid.Focus();
+
+                if (FilesDataGrid.ContextMenu != null)
+                {
+                    FilesDataGrid.ContextMenu.PlacementTarget = FilesDataGrid;
+                    FilesDataGrid.ContextMenu.IsOpen = true;
+                }
+            }
+        }
+
+
         private static T FindParent<T>(DependencyObject child) where T : DependencyObject
         {
             while (child != null)

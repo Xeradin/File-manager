@@ -196,6 +196,9 @@ namespace FileManager.ViewModels
             }
         }
 
+        private readonly List<FileItemViewModel> _selectedItems = new List<FileItemViewModel>();
+        public IReadOnlyList<FileItemViewModel> SelectedItems => _selectedItems;
+
         private string _statusText = "Элементов: 0";
 
         public string StatusText
@@ -207,8 +210,6 @@ namespace FileManager.ViewModels
                 OnPropertyChanged();
             }
         }
-
-        private bool HasSelectedItem() => SelectedItem != null && !string.IsNullOrWhiteSpace(SelectedItem.FullPath);
 
         public ObservableCollection<FileItemViewModel> DIR_Items { get; } = new ObservableCollection<FileItemViewModel>();
         public ObservableCollection<FileItemViewModel> Search_Items { get; } = new ObservableCollection<FileItemViewModel>();
@@ -292,6 +293,29 @@ namespace FileManager.ViewModels
             FilePath = _currentValidPath;
             LoadDirectory(_currentValidPath);
         }
+
+        public void SetSelectedItems(IEnumerable<FileItemViewModel> items)
+        {
+            _selectedItems.Clear();
+            if (items != null)
+            {
+                _selectedItems.AddRange(items.Where(i => i != null && !string.IsNullOrWhiteSpace(i.FullPath)));
+            }
+            OnPropertyChanged(nameof(SelectedItems));
+        }
+
+        private List<FileItemViewModel> GetTargetItems()
+        {
+            if (_selectedItems.Count > 0)
+                return _selectedItems.ToList();
+
+            if (SelectedItem != null && !string.IsNullOrWhiteSpace(SelectedItem.FullPath))
+                return new List<FileItemViewModel> { SelectedItem };
+
+            return new List<FileItemViewModel>();
+        }
+
+        private bool HasSelectedItem() => GetTargetItems().Count > 0;
 
         private void ApplyPath()
         {
@@ -878,16 +902,24 @@ namespace FileManager.ViewModels
 
         private void CutSelectedItem()
         {
-            if (!HasSelectedItem()) return;
-            _clipboard.SetCut(SelectedItem.FullPath);
-            StatusText = string.Format(FileManagerLocalization.T("Status_CutItem"), SelectedItem.Name);
+            var items = GetTargetItems();
+            if (items.Count == 0) return;
+
+            _clipboard.SetCut(items.Select(i => i.FullPath));
+            StatusText = items.Count == 1
+                ? string.Format(FileManagerLocalization.T("Status_CutItem"), items[0].Name)
+                : $"Вырезано элементов: {items.Count}";
         }
 
         private void CopySelectedItem()
         {
-            if (!HasSelectedItem()) return;
-            _clipboard.SetCopy(SelectedItem.FullPath);
-            StatusText = string.Format(FileManagerLocalization.T("Status_CopiedItem"), SelectedItem.Name);
+            var items = GetTargetItems();
+            if (items.Count == 0) return;
+
+            _clipboard.SetCopy(items.Select(i => i.FullPath));
+            StatusText = items.Count == 1
+                ? string.Format(FileManagerLocalization.T("Status_CopiedItem"), items[0].Name)
+                : $"Скопировано элементов: {items.Count}";
         }
 
         private void CreateShortcutForSelectedItem()
@@ -909,27 +941,39 @@ namespace FileManager.ViewModels
 
         private void DeleteSelectedItem()
         {
-            if (!HasSelectedItem()) return;
+            var items = GetTargetItems();
+            if (items.Count == 0) return;
 
-            string path = SelectedItem.FullPath;
-            string name = SelectedItem.Name;
+            int deletedCount = 0;
 
             try
             {
-                _opsService.MoveToRecycleBin(path);
+                foreach (var item in items)
+                {
+                    _opsService.MoveToRecycleBin(item.FullPath);
+                    deletedCount++;
+                }
+
                 Refresh();
-                StatusText = string.Format(FileManagerLocalization.T("Status_MovedToRecycleBin"), name);
+                StatusText = deletedCount == 1
+                    ? string.Format(FileManagerLocalization.T("Status_MovedToRecycleBin"), items[0].Name)
+                    : $"Перемещено в корзину элементов: {deletedCount}";
             }
             catch (OperationCanceledException)
             {
-                StatusText = FileManagerLocalization.T("Status_DeleteCanceled");
+                Refresh();
+                StatusText = deletedCount > 0
+                    ? $"Перемещено в корзину элементов: {deletedCount} (остальное отменено)"
+                    : FileManagerLocalization.T("Status_DeleteCanceled");
             }
             catch (Exception ex)
             {
-                _log.Error(ex, "Ошибка перемещения в корзину {Path}", path);
+                _log.Error(ex, "Ошибка массового перемещения в корзину");
+                Refresh();
                 StatusText = string.Format(FileManagerLocalization.T("Status_DeleteError"), ex.Message);
             }
         }
+
 
         private void RenameSelectedItem()
         {
@@ -990,30 +1034,58 @@ namespace FileManager.ViewModels
         {
             if (!CanPaste()) return;
 
-            string source = _clipboard.SourcePath;
+            var sources = _clipboard.SourcePaths
+                .Where(p => !string.IsNullOrWhiteSpace(p) && (File.Exists(p) || Directory.Exists(p)))
+                .ToList();
+            if (sources.Count == 0) return;
+
             bool isCut = _clipboard.IsCut;
-            string name = Path.GetFileName(source);
+            int processedCount = 0;
+            var errors = new List<string>();
 
-            try
+            foreach (string source in sources)
             {
-                _opsService.PasteItem(source, _currentValidPath, isCut);
-
-                if (isCut)
+                try
                 {
-                    _clipboard.Clear();
+                    _opsService.PasteItem(source, _currentValidPath, isCut);
+                    processedCount++;
                 }
-
-                Refresh();
-                StatusText = isCut
-                    ? string.Format(FileManagerLocalization.T("Status_MovedItem"), name)
-                    : string.Format(FileManagerLocalization.T("Status_CopiedItem"), name);
+                catch (Exception ex)
+                {
+                    _log.Error(ex, "Ошибка вставки {Source} в {Target}", source, _currentValidPath);
+                    errors.Add($"{Path.GetFileName(source)}: {ex.Message}");
+                }
             }
-            catch (Exception ex)
+
+            if (isCut && processedCount > 0 && errors.Count == 0)
             {
-                _log.Error(ex, "Ошибка вставки {Source} в {Target}", source, _currentValidPath);
-                StatusText = string.Format(FileManagerLocalization.T("Status_PasteError"), ex.Message);
+                _clipboard.Clear();
+            }
+
+            Refresh();
+
+            if (errors.Count == 0)
+            {
+                if (processedCount == 1)
+                {
+                    string name = Path.GetFileName(sources[0]);
+                    StatusText = isCut
+                        ? string.Format(FileManagerLocalization.T("Status_MovedItem"), name)
+                        : string.Format(FileManagerLocalization.T("Status_CopiedItem"), name);
+                }
+                else
+                {
+                    StatusText = isCut
+                        ? $"Перемещено элементов: {processedCount}"
+                        : $"Скопировано элементов: {processedCount}";
+                }
+            }
+            else
+            {
+                StatusText = string.Format(FileManagerLocalization.T("Status_PasteError"), errors[0]);
             }
         }
+
 
         public void RefreshLocalization() 
         {

@@ -1,36 +1,30 @@
 ﻿using MVVM.Core;
+using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace FileManager.Models
 {
     /// <summary>
-    /// Сервис внутреннего буфера обмена файлового менеджера, хранящий путь к выбранному элементу и режим операции (копирование или перемещение).
+    /// Сервис внутреннего буфера обмена файлового менеджера, хранящий пути к выбранным элементам и режим операции (копирование или перемещение).
     /// </summary>
     public class ClipboardService : ViewModelBase
     {
-        /// <summary>
-        /// Полный путь к исходному файлу или каталогу в буфере обмена.
-        /// </summary>
-        private string _sourcePath;
-        /// <summary>
-        /// Признак операции перемещения (вырезания) вместо копирования.
-        /// </summary>
+        private IReadOnlyList<string> _sourcePaths = Array.Empty<string>();
         private bool _isCut;
 
         /// <summary>
-        /// Возвращает путь к исходному файлу или каталогу, сохранённому в буфере обмена.
+        /// Возвращает список путей к исходным файлам или каталогам в буфере обмена.
         /// </summary>
-        public string SourcePath
+        public IReadOnlyList<string> SourcePaths
         {
-            get => _sourcePath;
+            get => _sourcePaths;
             private set
             {
-                if (_sourcePath != value)
-                {
-                    _sourcePath = value;
-                    OnPropertyChanged();
-                    OnPropertyChanged(nameof(CanPaste));
-                }
+                _sourcePaths = value ?? Array.Empty<string>();
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(CanPaste));
             }
         }
 
@@ -51,39 +45,48 @@ namespace FileManager.Models
         }
 
         /// <summary>
-        /// Возвращает значение, указывающее, доступна ли вставка (путь задан и соответствующий файл или каталог существует).
+        /// Возвращает значение, указывающее, доступна ли вставка хотя бы одного существующего элемента.
         /// </summary>
         public bool CanPaste =>
-            !string.IsNullOrWhiteSpace(SourcePath) &&
-            (File.Exists(SourcePath) || Directory.Exists(SourcePath));
+            SourcePaths.Any(p => !string.IsNullOrWhiteSpace(p) && (File.Exists(p) || Directory.Exists(p)));
 
-        /// <summary>
-        /// Помещает указанный путь в буфер обмена в режиме копирования.
-        /// </summary>
-        /// <param name="sourcePath">Полный путь к копируемому файлу или каталогу.</param>
         public void SetCopy(string sourcePath)
         {
-            SourcePath = sourcePath;
+            SetCopy(string.IsNullOrWhiteSpace(sourcePath) ? Array.Empty<string>() : new[] { sourcePath });
+        }
+
+        public void SetCopy(IEnumerable<string> sourcePaths)
+        {
+            SourcePaths = NormalizePaths(sourcePaths);
             IsCut = false;
         }
 
-        // <summary>
-        /// Помещает указанный путь в буфер обмена в режиме вырезания (перемещения).
-        /// </summary>
-        /// <param name="sourcePath">Полный путь к перемещаемому файлу или каталогу.</param>
         public void SetCut(string sourcePath)
         {
-            SourcePath = sourcePath;
+            SetCut(string.IsNullOrWhiteSpace(sourcePath) ? Array.Empty<string>() : new[] { sourcePath });
+        }
+
+        public void SetCut(IEnumerable<string> sourcePaths)
+        {
+            SourcePaths = NormalizePaths(sourcePaths);
             IsCut = true;
         }
 
-        /// <summary>
-        /// Очищает буфер обмена и сбрасывает флаг вырезания.
-        /// </summary>
         public void Clear()
         {
-            SourcePath = null;
+            SourcePaths = Array.Empty<string>();
             IsCut = false;
+        }
+
+        private static IReadOnlyList<string> NormalizePaths(IEnumerable<string> paths)
+        {
+            if (paths == null)
+                return Array.Empty<string>();
+
+            return paths
+                .Where(p => !string.IsNullOrWhiteSpace(p))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
         }
     }
 }

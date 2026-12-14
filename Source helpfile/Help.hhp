@@ -10,7 +10,7 @@ Language=0x419 Русский (Россия)
 Title=Справка FileManager
 
 [WINDOWS]
-Main="Справка FileManager","Content.hhc",,"AboutProgram.html","AboutProgram.html",,,,,0x2520,,0x300e,,,,,,,,0
+Main="Справка FileManager","Content.hhc",,"AboutProgram.html","AboutProgram.html",,,,,0x2520,,0x300e,[0,0,9999999,9999999],,,,,,,0
 
 
 [FILES]
