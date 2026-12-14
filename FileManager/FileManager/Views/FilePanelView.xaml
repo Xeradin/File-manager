@@ -100,9 +100,11 @@
             Grid.Row="1"
             ItemsSource="{Binding CurrentItems}"
             SelectedItem="{Binding SelectedItem}"
+            SelectionChanged="FilesDataGrid_SelectionChanged"
+            PreviewMouseRightButtonDown="FilesDataGrid_PreviewMouseRightButtonDown"
             AutoGenerateColumns="False"
             IsReadOnly="False"
-            SelectionMode="Single"
+            SelectionMode="Extended"
             GridLinesVisibility="None"
             HeadersVisibility="Column"
             Background="White"
@@ -298,8 +300,14 @@
 
         <!-- Нижняя инфо-строка -->
         <StatusBar Grid.Row="2" Margin="0,5,0,0">
-            <StatusBarItem>
-                <TextBlock Text="{Binding StatusText, FallbackValue='Элементов: 0'}" />
+            <StatusBarItem HorizontalContentAlignment="Stretch">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Disabled"
+                      Padding="0,1">
+                    <TextBlock Text="{Binding StatusText, FallbackValue='Элементов: 0'}"
+                       TextWrapping="NoWrap"
+                       ToolTip="{Binding StatusText}" />
+                </ScrollViewer>
             </StatusBarItem>
         </StatusBar>
     </Grid>

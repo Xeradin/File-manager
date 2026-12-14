@@ -511,13 +511,17 @@ namespace FileManager.ViewModels
             if (sourcePanel == null || targetPanel == null)
                 return false;
 
-            if (sourcePanel.SelectedItem == null || string.IsNullOrWhiteSpace(sourcePanel.SelectedItem.FullPath))
-                return false;
-
             if (string.IsNullOrWhiteSpace(targetPanel.CurrentValidPath))
                 return false;
 
-            string itemName = sourcePanel.SelectedItem.Name;
+            var itemsToMove = sourcePanel.SelectedItems != null && sourcePanel.SelectedItems.Count > 0
+                ? sourcePanel.SelectedItems.Where(i => i != null && !string.IsNullOrWhiteSpace(i.FullPath)).ToList()
+                : (sourcePanel.SelectedItem != null && !string.IsNullOrWhiteSpace(sourcePanel.SelectedItem.FullPath)
+                    ? new List<FileItemViewModel> { sourcePanel.SelectedItem }
+                    : new List<FileItemViewModel>());
+
+            if (itemsToMove.Count == 0)
+                return false;
 
             if (sourcePanel.CutCommand == null || !sourcePanel.CutCommand.CanExecute(null))
                 return false;
@@ -529,7 +533,9 @@ namespace FileManager.ViewModels
                 targetPanel.PasteCommand.Execute(null);
                 sourcePanel.Refresh();
                 targetPanel.Refresh();
-                targetPanel.StatusText = $"Перемещено: {itemName}";
+                targetPanel.StatusText = itemsToMove.Count == 1
+                    ? $"Перемещено: {itemsToMove[0].Name}"
+                    : $"Перемещено элементов: {itemsToMove.Count}";
                 return true;
             }
 
