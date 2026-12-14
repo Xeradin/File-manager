@@ -33,23 +33,25 @@
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" MinWidth="280"/>
+            <ColumnDefinition x:Name="LeftColumn" Width="*" MinWidth="280"/>
             <!-- Левая панель -->
-            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition x:Name="SplitterColumn" Width="Auto"/>
             <!-- Разделитель панелей -->
-            <ColumnDefinition Width="*" MinWidth="280"/>
+            <ColumnDefinition x:Name="RightColumn" Width="*" MinWidth="280"/>
             <!-- Правая панель -->
         </Grid.ColumnDefinitions>
 
         <Menu Grid.Row="0" Grid.ColumnSpan="3">
             <MenuItem Header="{Binding [Menu_File], Source={x:Static loc:FileManagerLocalization.Instance}}">
-                <MenuItem Header="{Binding [Menu_Clear], Source={x:Static loc:FileManagerLocalization.Instance}}"/>
+                <MenuItem Header="{Binding [Menu_Clear], Source={x:Static loc:FileManagerLocalization.Instance}}" Command="{Binding ClearPathsCommand}"/>
                 <Separator/>
-                <MenuItem Header="{Binding [Menu_Exit], Source={x:Static loc:FileManagerLocalization.Instance}}" InputGestureText="Alt+F4"/>
+                <MenuItem Header="{Binding [Menu_Exit], Source={x:Static loc:FileManagerLocalization.Instance}}" Click="ExitMenuItem_Click" InputGestureText="Alt+F4"/>
             </MenuItem>
             <MenuItem Header="{Binding [Menu_Mode], Source={x:Static loc:FileManagerLocalization.Instance}}">
-                <MenuItem Header="{Binding [Menu_OnePanel], Source={x:Static loc:FileManagerLocalization.Instance}}"/>
-                <MenuItem Header="{Binding [Menu_TwoPanels], Source={x:Static loc:FileManagerLocalization.Instance}}"/>
+                <MenuItem Header="{Binding [Menu_OnePanel], Source={x:Static loc:FileManagerLocalization.Instance}}"
+                          Command="{Binding SetSinglePanelModeCommand}"/>
+                <MenuItem Header="{Binding [Menu_TwoPanels], Source={x:Static loc:FileManagerLocalization.Instance}}"
+                          Command="{Binding SetDualPanelModeCommand}"/>
             </MenuItem>
             <MenuItem Header="{Binding [Menu_View], Source={x:Static loc:FileManagerLocalization.Instance}}">
                 <MenuItem Header="{Binding [Menu_Background], Source={x:Static loc:FileManagerLocalization.Instance}}" Click="ColorSelectionMenuItem_Click"/>
