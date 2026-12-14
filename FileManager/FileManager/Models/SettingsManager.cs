@@ -2,16 +2,32 @@
 
 namespace FileManager.Models
 {
+    /// <summary>
+    /// Управляет загрузкой и сохранением настроек приложения через сериализатор JSON.
+    /// </summary>
     public class SettingsManager
     {
+        /// <summary>
+        /// Менеджер JSON-сериализации для работы с файлом конфигурации.
+        /// </summary>
         private readonly JsonSerializationManager _jsonManager;
+        /// <summary>
+        /// Имя файла конфигурации в директории приложения.
+        /// </summary>
         private const string JsonFileName = "config.json";
+        /// <summary>
+        /// Инициализирует менеджер настроек и создаёт экземпляр <see cref="JsonSerializationManager"/> для файла <c>config.json</c>.
+        /// </summary>
 
         public SettingsManager()
         {
             _jsonManager = new JsonSerializationManager(JsonFileName);
         }
 
+        /// <summary>
+        /// Сохраняет переданную конфигурацию настроек в файл.
+        /// </summary>
+        /// <param name="settings">Объект настроек <see cref="SettingsConfig"/> для сохранения.</param>
         public void SaveSettings(SettingsConfig settings)
         {
             if (settings == null) return;
@@ -27,6 +43,10 @@ namespace FileManager.Models
             }
         }
 
+        /// <summary>
+        /// Загружает конфигурацию настроек из файла. При ошибке или отсутствии данных возвращает конфигурацию по умолчанию.
+        /// </summary>
+        /// <returns>Загруженный экземпляр <see cref="SettingsConfig"/> или новый объект со значениями по умолчанию.</returns>
         public SettingsConfig LoadSettings()
         {
             try

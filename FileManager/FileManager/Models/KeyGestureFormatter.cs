@@ -1,8 +1,23 @@
 ﻿using System.Collections.Generic;
 using System.Windows.Input;
 
+/// <summary>
+/// Преобразует события нажатия клавиш WPF в читаемые текстовые обозначения горячих клавиш (например, <c>Ctrl+C</c>, <c>F5</c>, <c>=</c>).
+/// </summary>
 public static class KeyGestureFormatter
 {
+    /// <summary>
+    /// Пытается сформировать строковое представление комбинации клавиш и модификаторов по событию <see cref="KeyEventArgs"/>.
+    /// </summary>
+    /// <param name="e">Аргументы события нажатия клавиши.</param>
+    /// <param name="gestureText">
+    /// При успешном преобразовании содержит отформатированную строку сочетания (например, <c>Ctrl+Shift+A</c>)
+    /// или пустую строку для клавиш <see cref="Key.Back"/> и <see cref="Key.Delete"/>.
+    /// </param>
+    /// <returns>
+    /// <see langword="true"/>, если нажатие распознано как допустимый жест или команда очистки;
+    /// <see langword="false"/>, если нажаты только модификаторы или клавиша не поддерживается.
+    /// </returns>
     public static bool TryFormatKeyDown(KeyEventArgs e, out string gestureText)
     {
         gestureText = null;
@@ -47,6 +62,11 @@ public static class KeyGestureFormatter
         return true;
     }
 
+    /// <summary>
+    /// Приводит значение перечисления <see cref="Key"/> к стандартизированному имени клавиши или символу.
+    /// </summary>
+    /// <param name="key">Код нажатой клавиши.</param>
+    /// <returns>Строковое имя клавиши или символ для отображения в сочетании.</returns>
     private static string FormatKey(Key key)
     {
         switch (key)

@@ -203,7 +203,13 @@ namespace FileManager.ViewModels
                 if (_isDualPanelMode != value)
                 {
                     _isDualPanelMode = value;
+                    if (!_isDualPanelMode && string.Equals(ActivePaneSide, "Right", StringComparison.OrdinalIgnoreCase))
+                    {
+                        ActivePaneSide = "Left";
+                    }
                     OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsRightPanelVisible));
+                    UpdateDirectoryComparison();
                 }
             }
         }
@@ -219,10 +225,20 @@ namespace FileManager.ViewModels
 
         public ICommand TogglePanelModeCommand { get; }
 
+        public ICommand SetSinglePanelModeCommand { get; }
+
+        public ICommand SetDualPanelModeCommand { get; }
+
+        public ICommand ClearPathsCommand { get; }
+
+
         public MainViewModel()
         {
             // Инициализация команд
             TogglePanelModeCommand = new RelayCommand(() => IsDualPanelMode = !IsDualPanelMode);
+            SetSinglePanelModeCommand = new RelayCommand(() => IsDualPanelMode = false);
+            SetDualPanelModeCommand = new RelayCommand(() => IsDualPanelMode = true);
+            ClearPathsCommand = new RelayCommand(ClearPaths);
 
             LeftPanel.PropertyChanged += (s, e) =>
             {
@@ -260,6 +276,28 @@ namespace FileManager.ViewModels
             RightPanel.SetSharedClipboard(Clipboard);
             // Загружаем настройки при создании ViewModel
             // LoadSettings();
+        }
+
+        private void ClearPaths()
+        {
+            const string defaultPath = @"C:\";
+
+            if (IsDualPanelMode)
+            {
+                LeftPanel.Initialize(defaultPath);
+                RightPanel.Initialize(defaultPath);
+                LeftPanel.RefreshLocalization();
+                RightPanel.RefreshLocalization();
+            }
+            else
+            {
+                bool isRightActive = string.Equals(ActivePaneSide, "Right", StringComparison.OrdinalIgnoreCase);
+                var targetPanel = isRightActive ? RightPanel : LeftPanel;
+                targetPanel.Initialize(defaultPath);
+                targetPanel.RefreshLocalization();
+            }
+
+            UpdateDirectoryComparison();
         }
 
         public void UpdateDirectoryComparison()
@@ -315,7 +353,7 @@ namespace FileManager.ViewModels
             {
                 LeftFilePath = RememberLastPath ? LeftPanel.CurrentValidPath : _loadedConfig.LeftFilePath,
                 RightFilePath = RememberLastPath ? RightPanel.CurrentValidPath : _loadedConfig.RightFilePath,
-                IsDualPanelMode = IsDualPanelMode,
+                IsDualPanelMode = _loadedConfig?.IsDualPanelMode ?? true,
                 BgRed = Red,
                 BgGreen = Green,
                 BgBlue = Blue,
@@ -334,7 +372,9 @@ namespace FileManager.ViewModels
         {
             if (config == null) return;
 
+            _loadedConfig.IsDualPanelMode = config.IsDualPanelMode;
             IsDualPanelMode = config.IsDualPanelMode;
+
             Red = config.BgRed;
             Green = config.BgGreen;
             Blue = config.BgBlue;
@@ -400,7 +440,7 @@ namespace FileManager.ViewModels
             if (match == null || string.IsNullOrWhiteSpace(match.ActionKey))
                 return false;
 
-            bool isRightActive = string.Equals(ActivePaneSide, "Right", StringComparison.OrdinalIgnoreCase);
+            bool isRightActive = IsDualPanelMode && string.Equals(ActivePaneSide, "Right", StringComparison.OrdinalIgnoreCase);
             var activePaneBySetting = isRightActive ? RightPanel : LeftPanel;
             var targetPaneBySetting = isRightActive ? LeftPanel : RightPanel;
 
@@ -446,7 +486,7 @@ namespace FileManager.ViewModels
                     return false;
 
                 case "CopyActivePath":
-                    if (activePanel != null && targetPanel != null && !string.IsNullOrWhiteSpace(activePanel.CurrentValidPath))
+                    if (IsDualPanelMode && activePanel != null && targetPanel != null && !string.IsNullOrWhiteSpace(activePanel.CurrentValidPath))
                     {
                         string pathToApply = activePanel.CurrentValidPath;
                         targetPanel.FilePath = pathToApply;
@@ -456,8 +496,9 @@ namespace FileManager.ViewModels
                     }
                     return false;
 
-
                 case "MoveFromActivePane":
+                    if (!IsDualPanelMode)
+                        return false;
                     return MoveSelectedItemToOtherPanel(activePanel, targetPanel);
 
                 default:

@@ -4,6 +4,7 @@ using EventLogPanel;
 using FileManager.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -34,14 +35,47 @@ namespace FileManager.Views
             InitializeComponent();
 
             _viewModel = new MainViewModel();
+            _viewModel.PropertyChanged += ViewModel_PropertyChanged;
 
             DataContext = _viewModel;
+            UpdatePanelColumnsLayout(_viewModel.IsDualPanelMode);
 
             // Загружаем настройки при запуске
-            Loaded += (s, e) => _viewModel.LoadSettings();
+            Loaded += (s, e) =>
+            {
+                _viewModel.LoadSettings();
+                UpdatePanelColumnsLayout(_viewModel.IsDualPanelMode);
+            };
 
             // Сохраняем настройки перед закрытием приложения
             Closing += (s, e) => _viewModel.SaveSettings();
+        }
+
+        private void ViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(MainViewModel.IsDualPanelMode))
+            {
+                UpdatePanelColumnsLayout(_viewModel.IsDualPanelMode);
+            }
+        }
+
+        private void UpdatePanelColumnsLayout(bool isDualPanelMode)
+        {
+            if (SplitterColumn == null || RightColumn == null)
+                return;
+
+            if (isDualPanelMode)
+            {
+                SplitterColumn.Width = GridLength.Auto;
+                RightColumn.MinWidth = 280;
+                RightColumn.Width = new GridLength(1, GridUnitType.Star);
+            }
+            else
+            {
+                SplitterColumn.Width = new GridLength(0);
+                RightColumn.MinWidth = 0;
+                RightColumn.Width = new GridLength(0);
+            }
         }
 
         private void ColorSelectionMenuItem_Click(object sender, RoutedEventArgs e)
@@ -147,8 +181,11 @@ namespace FileManager.Views
             if (LeftPanel != null && LeftPanel.IsKeyboardFocusWithin)
                 return vm.LeftPanel;
 
-            if (RightPanel != null && RightPanel.IsKeyboardFocusWithin)
+            if (vm.IsDualPanelMode && RightPanel != null && RightPanel.IsKeyboardFocusWithin)
                 return vm.RightPanel;
+
+            if (!vm.IsDualPanelMode)
+                return vm.LeftPanel;
 
             return string.Equals(vm.ActivePaneSide, "Right", StringComparison.OrdinalIgnoreCase)
                 ? vm.RightPanel
@@ -168,12 +205,16 @@ namespace FileManager.Views
             {
                 Process.Start(new ProcessStartInfo(chmPath) { UseShellExecute = true });
             }
-
-            if (!File.Exists(chmPath))
-            {
+            else 
+            { 
                 MessageBox.Show($"Файл справки не найден: {chmPath}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
+        }
+
+        private void ExitMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
         }
     }
 }

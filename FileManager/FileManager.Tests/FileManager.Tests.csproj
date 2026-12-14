@@ -56,6 +56,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\Пользовательские библиотеки csharp\MVVM.Core\MVVM.Core\MVVM.Core.csproj">
+      <Project>{611cd5fa-7a34-414f-a7a2-8a98a92bd543}</Project>
+      <Name>MVVM.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="..\FileManager\FileManager.csproj">
       <Project>{02fa27b9-4346-4934-bcbc-2add8d20e5f4}</Project>
       <Name>FileManager</Name>
